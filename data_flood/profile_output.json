@@ -1,0 +1,23 @@
+{
+ "pbf_mb": 158.7,
+ "parse_seconds": 201.8,
+ "pakistan_drivable_ways": 1122732,
+ "pakistan_drivable_km": 610069,
+ "places_pakistan": {
+  "city": 157,
+  "town": 747,
+  "village": 24770,
+  "hamlet": 2800
+ },
+ "places_sindh": {
+  "city": 40,
+  "village": 5636,
+  "town": 184,
+  "hamlet": 1439
+ },
+ "sindh_graph_nodes": 2881679,
+ "sindh_graph_directed_edges": 6019958,
+ "sindh_largest_component_nodes": 2841726,
+ "sindh_graph_csr_mb": 83.8,
+ "dijkstra_seconds_per_source_scipy_1thread": 0.367
+}

@@ -1,0 +1,52 @@
+# ---- Large data (download it; see README section 6) ----
+*.osm.pbf
+*.pbf
+*.tif
+*.tiff
+*.nc
+*.gpkg
+*.shp
+*.shx
+*.dbf
+data_flood/osm/
+data_flood/flood/
+data_flood/worldpop/
+data/raw/
+
+# ---- Generated binaries, tables and checkpoints ----
+*.bin
+*.tbl
+checkpoints/
+replicas/
+results/large/
+
+# ---- Build outputs ----
+build/
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.out
+*.pdb
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---- Submission archives (rebuild from the report folders) ----
+*.zip
+
+# ---- Office temporary files ----
+~$*
+
+# ---- OS and editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
