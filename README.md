@@ -244,6 +244,7 @@ Current:
 ```
 PDC project/
 ├── README.md                          ← this file
+├── SETUP_ON_NEW_PC.txt                ← step-by-step setup: what is/isn't in Git, installs, data download
 ├── .gitignore
 ├── CCP_Parallel_Distributed_Computing (1).docx   ← assignment brief
 ├── Part1_Flood/                       ← revised Part 1 design report

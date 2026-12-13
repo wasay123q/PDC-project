@@ -1,0 +1,224 @@
+=====================================================================
+ SETUP ON A NEW PC
+ Project: Distributed Flood-Relief Routing on Pakistan's Damaged Road Network
+ Repo:    https://github.com/wasay123q/PDC-project
+=====================================================================
+
+Read this file first on any new computer, then read README.md for the full
+project explanation. This file is for teammates AND AI agents. It answers:
+  1. What is in the GitHub repo (pushed)
+  2. What is NOT in the repo (and why)
+  3. What you must install and download to get a working setup
+  4. How to check that everything works
+  5. How to work with the repo day to day
+
+
+---------------------------------------------------------------------
+1. WHAT IS IN THE REPO (PUSHED)
+---------------------------------------------------------------------
+
+README.md
+    Main project guide: problem, design, data sources, status, roles,
+    task checklist, rules for AI agents. READ THIS.
+
+SETUP_ON_NEW_PC.txt
+    This file.
+
+.gitignore
+    Lists files Git must not upload (large data, builds, zips, caches).
+
+CCP_Parallel_Distributed_Computing (1).docx
+    The assignment brief from the instructor.
+
+Part1_Flood/
+    Revised Part 1 design report (the current, approved-pending design).
+    - CCP_Part1_Design_Report_Flood_Routing.pdf   (read this)
+    - CCP_Part1_Design_Report_Flood_Routing.docx  (editable source)
+    - figures/        the 4 report figures (PNG)
+    - make_figures.py rebuilds the figures
+    - make_report.py  rebuilds the DOCX
+    - to_pdf.ps1      exports DOCX to PDF using Microsoft Word
+    - profiling/      profile_roads.py + profile_output.json
+    - README.md       short notes for this folder
+
+data_flood/
+    - profile_roads.py     builds the Sindh road graph from OpenStreetMap
+                           and times shortest-path searches
+    - profile_output.json  the measured results (used in report Table 1)
+
+
+---------------------------------------------------------------------
+2. WHAT IS NOT IN THE REPO (AND WHY)
+---------------------------------------------------------------------
+
+a) OpenStreetMap road data for Pakistan (about 159 MB)
+   File: data_flood/osm/pakistan-latest.osm.pbf
+   Why missing: GitHub rejects files over 100 MB; .gitignore excludes it.
+   Action: you must download it yourself (step 4 below).
+
+b) 2022 flood-extent data
+   Why missing: NOBODY has downloaded it yet. It is the first Part 2 task.
+   Candidate sources are listed in README.md section 6.
+
+c) WorldPop population data for Pakistan
+   Why missing: NOBODY has downloaded it yet. Also a Part 2 task.
+   Source: https://www.worldpop.org/  (see README.md section 6)
+
+d) Any code for Parts 2 and 3 (pipeline, baseline, OpenMP, distributed)
+   Why missing: not written yet. See README.md section 12 (checklist).
+
+e) Submission ZIP files (*.zip)
+   Why missing: excluded on purpose; rebuild them from the report folders.
+
+f) Compiled programs, table files, checkpoints, Python caches
+   Why missing: generated files; each PC builds its own.
+
+g) The old Apriori / Instacart project
+   Why missing: rejected by the professor and deleted. Ignore any old
+   references to it.
+
+
+---------------------------------------------------------------------
+3. WHAT YOU NEED TO INSTALL (Windows)
+---------------------------------------------------------------------
+
+IMPORTANT: Do NOT use or change WSL on Abdul Wasay's laptop. It is used
+for another purpose. Everything here runs natively on Windows.
+
+Step 3.1  Git
+    Download: https://git-scm.com/download/win  (default options are fine)
+
+Step 3.2  Python 3.11 (or newer)
+    Download: https://www.python.org/downloads/
+    During install, tick "Add python.exe to PATH".
+    Then in a terminal:
+        pip install osmium numpy scipy matplotlib python-docx pymupdf pillow
+
+Step 3.3  C++ compiler with OpenMP (MSYS2 GCC)
+    a) Download and run the installer from https://www.msys2.org/
+       (default folder C:\msys64).
+    b) Open "MSYS2 UCRT64" from the Start menu and TYPE (do not paste
+       with Ctrl+V, it adds junk characters; use Shift+Insert or type):
+            pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-libgomp
+       Press Enter at the prompts.
+    c) Add  C:\msys64\ucrt64\bin  to your Windows PATH:
+       Start > "Edit the system environment variables" > Environment
+       Variables > (your user) Path > Edit > New > paste the folder.
+       If you have an old C:\MinGW\bin in PATH, move the new entry ABOVE it.
+    d) Close and reopen VS Code / terminals.
+
+Step 3.4  Microsoft Word (only needed to rebuild report PDFs)
+
+
+---------------------------------------------------------------------
+4. GET THE CODE AND THE DATA
+---------------------------------------------------------------------
+
+Step 4.1  Clone the repo
+    git clone https://github.com/wasay123q/PDC-project.git
+    cd PDC-project
+
+Step 4.2  Download the road data (about 159 MB)
+    In Git Bash (inside the PDC-project folder):
+        mkdir -p data_flood/osm
+        curl -L -o data_flood/osm/pakistan-latest.osm.pbf https://download.geofabrik.de/asia/pakistan-latest.osm.pbf
+
+    Or in a browser: open the link above and save the file into
+    data_flood\osm\
+
+Step 4.3  Check disk space
+    Each laptop needs about 10 GB free for Part 3 (its own table blocks
+    plus a backup copy of a peer's blocks). Free space early.
+
+
+---------------------------------------------------------------------
+5. CHECK THAT EVERYTHING WORKS
+---------------------------------------------------------------------
+
+Check 5.1  Compiler and OpenMP
+    Create a file test_omp.cpp with:
+
+        #include <omp.h>
+        #include <cstdio>
+        int main() {
+        #pragma omp parallel
+            {
+        #pragma omp single
+                printf("threads=%d\n", omp_get_num_threads());
+            }
+        }
+
+    Then run:
+        g++ -O3 -std=c++17 -fopenmp test_omp.cpp -o test_omp.exe
+        ./test_omp.exe
+    Expected: "threads=4" on a 2-core/4-thread laptop.
+    "cannot find -lgomp"    -> redo step 3.3 b (install libgomp).
+    "cannot find -lpthread" -> the OLD C:\MinGW compiler is being used;
+                               fix the PATH order (step 3.3 c).
+    Delete the test files afterwards (do not commit .exe files).
+
+Check 5.2  Python packages
+    python -c "import osmium, scipy, numpy, docx, matplotlib; print('ok')"
+
+Check 5.3  Road-data profiling (optional, takes about 4 minutes)
+    python data_flood/profile_roads.py
+    Expected: numbers close to data_flood/profile_output.json, for example
+    2,881,679 Sindh graph nodes. The Dijkstra time will differ by CPU.
+    NOTE: running it overwrites profile_output.json. If your numbers are
+    from a different PC, do not commit that change unless the team agrees.
+
+Check 5.4  Rebuild the Part 1 report (optional)
+    cd Part1_Flood
+    python make_figures.py
+    python make_report.py
+    powershell -ExecutionPolicy Bypass -File to_pdf.ps1
+    NOTE: to_pdf.ps1 contains an absolute path "E:\PDC project\...".
+    Edit the two paths in it to your own folder before running.
+
+
+---------------------------------------------------------------------
+6. DAILY WORKFLOW
+---------------------------------------------------------------------
+
+Before you start working:
+    git pull
+
+After a piece of work:
+    git status                      (check what changed)
+    git add <the files you changed>
+    git commit -m "Short description of what you did"
+    git push
+
+Rules:
+  - Update README.md section 2 (status) and section 12 (checklist) when a
+    task is done or a decision changes. The README is the team's only
+    shared record of decisions.
+  - Never commit large data (.pbf, .tif, table files, checkpoints).
+    Add download instructions to README.md instead.
+  - Never commit made-up numbers. Every result must come from a script in
+    the repo, or be clearly labelled as an estimate.
+  - Raw timing data goes in results/*.csv (median of at least 5 runs).
+  - Design changes after Part 1 must be written down with the reason and
+    the evidence (the brief requires this).
+
+
+---------------------------------------------------------------------
+7. WHAT TO DO NEXT (current open tasks, December 2026)
+---------------------------------------------------------------------
+
+Waiting on the professor:
+  - Approval of this project (Domain E, own proposal).
+  - Whether a virtual machine can be the 3rd node (only 2 laptops at demo).
+  - Revised deadlines for Parts 2 and 3.
+
+First Part 2 tasks (see README.md section 12 for the full list):
+  1. Download and inspect the 2022 flood-extent data.     (Ahsan)
+  2. Download WorldPop; count populated 1 km cells in Sindh. (Ahsan)
+  3. Build the Stage 0 pipeline: OSM -> binary road graph, flood overlay,
+     delivery points, depots.                              (Ahsan)
+  4. C++ sequential Dijkstra table + OpenMP version.       (Abdul Wasay)
+  5. Start master/worker socket code and heartbeat.        (Faseeh)
+
+=====================================================================
+END
+=====================================================================
