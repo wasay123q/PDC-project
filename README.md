@@ -252,6 +252,7 @@ Current:
 PDC project/
 ├── README.md                          ← this file
 ├── SETUP_ON_NEW_PC.txt                ← step-by-step setup: what is/isn't in Git, installs, data download
+├── TEST_DISTRIBUTED_SETUP.txt         ← running master + workers on 2 machines (home Wi-Fi / demo hotspot)
 ├── .gitignore
 ├── CCP_Parallel_Distributed_Computing (1).docx   ← assignment brief
 ├── Part1_Flood/                       ← revised Part 1 design report

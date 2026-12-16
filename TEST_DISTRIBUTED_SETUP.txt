@@ -1,0 +1,224 @@
+=====================================================================
+ HOW TO RUN THE DISTRIBUTED SYSTEM ON TWO MACHINES
+ Project: Distributed Flood-Relief Routing (CS-426 CCP)
+=====================================================================
+
+There are two setups:
+
+  SCENARIO A - HOME TEST
+      Main laptop (master + worker)  +  desktop PC (worker)
+      Both connected to the home Wi-Fi router.
+
+  SCENARIO B - DEMO DAY AT UNIVERSITY
+      Main laptop (master + worker) connected to university Wi-Fi,
+      sharing its own Windows Mobile Hotspot.
+      Friend's laptop (worker) connected to the main laptop's hotspot.
+
+In both cases the "main laptop" is Abdul Wasay's laptop: it has the full
+project, the compiler and all the data. The second machine only needs a
+small folder (about 15-50 MB) with worker.exe and the flood data.
+It does NOT need MSYS2, Python, Git or the project.
+
+All commands below are for PowerShell or Command Prompt (cmd).
+In Git Bash, write ./build/master.exe instead of .\build\master.exe
+
+
+---------------------------------------------------------------------
+PART 1 - PREPARE (on the MAIN LAPTOP, once, and again after code changes)
+---------------------------------------------------------------------
+
+1.1  Open a terminal in the project folder:   E:\PDC project
+
+1.2  Build the programs (Git Bash):
+         bash build.sh
+     Expected last line:
+         built: master.exe route_seq.exe table_omp.exe table_seq.exe worker.exe
+
+1.3  Make the worker pack for the second machine (Git Bash):
+         bash scripts/make_deploy.sh
+     This creates:   E:\PDC project\deploy\worker_pack
+     containing worker.exe, run_worker.bat and data_flood\prepared\
+     (graph and points files for every flood date).
+
+     IMPORTANT: whenever the code or data changes, rebuild (1.2), remake
+     the pack (1.3) and copy it to the other machine again. Master and
+     workers must use the same version.
+
+1.4  Allow the master through Windows Firewall (do this once).
+     When master.exe first runs, Windows shows a firewall pop-up:
+     click "Allow access" (tick BOTH Private and Public if offered).
+
+     If you missed the pop-up, open PowerShell AS ADMINISTRATOR and run:
+         netsh advfirewall firewall add rule name="PDC master 5555" dir=in action=allow protocol=TCP localport=5555 profile=any
+
+1.5  Copy the folder  deploy\worker_pack  to a USB drive.
+
+
+---------------------------------------------------------------------
+PART 2 - SCENARIO A: HOME TEST (laptop + desktop on home Wi-Fi)
+---------------------------------------------------------------------
+
+2.1  Connect BOTH machines to the same home Wi-Fi router.
+
+2.2  On the LAPTOP, make the Wi-Fi network "Private":
+         Settings > Network & internet > Wi-Fi > (your network name)
+         > Network profile type: Private network
+     (A "Public" network blocks incoming connections.)
+
+2.3  On the LAPTOP, find its IP address:
+         ipconfig
+     Look under "Wireless LAN adapter Wi-Fi" for "IPv4 Address",
+     e.g. 192.168.1.4   (it can change between days - always check).
+     Below this is called LAPTOP_IP.
+
+2.4  On the DESKTOP, copy worker_pack from the USB drive to any folder,
+     e.g.  C:\worker_pack
+
+2.5  On the LAPTOP, terminal 1 - start the master:
+         .\build\master.exe --flood 2022-08-27 --points 5000 --block 100 --workers 2 --expect 97d9814b39542038
+     It prints "waiting for 2 workers on port 5555". Leave it open.
+
+2.6  On the LAPTOP, terminal 2 - start the laptop's worker:
+         .\build\worker.exe --name laptop --threads 4
+
+2.7  On the DESKTOP - start the desktop's worker:
+     Open C:\worker_pack in File Explorer, click the address bar,
+     type  cmd  and press Enter. Then:
+         run_worker.bat LAPTOP_IP desktop 12
+     e.g.  run_worker.bat 192.168.1.4 desktop 12
+     (12 = number of threads; the Ryzen 5 3600 has 12.)
+
+2.8  Watch terminal 1 (master). Expected:
+         [master] worker laptop joined (4 threads)
+         [master] worker desktop joined (12 threads)
+         [master] 2 workers ready: starting
+         [master] block ... done by desktop ...
+         ...
+         [master] TABLE COMPLETE in ... s
+         [master] checksum 97d9814b39542038  MATCHES sequential baseline
+     The desktop should finish more blocks than the laptop (it is faster).
+     For comparison: the laptop alone takes about 203 s for this table.
+
+     Copy the last 10 lines of the master window into the chat / report.
+
+
+---------------------------------------------------------------------
+PART 3 - SCENARIO B: DEMO DAY (university Wi-Fi + laptop hotspot)
+---------------------------------------------------------------------
+
+3.1  MAIN LAPTOP: connect to the university Wi-Fi.
+
+3.2  MAIN LAPTOP: turn on the hotspot:
+         Settings > Network & internet > Mobile hotspot
+         Share my Internet connection from: Wi-Fi
+         Share over: Wi-Fi
+         Note the hotspot "Network name" and "Password" (Edit to change them)
+         Turn "Mobile hotspot" ON.
+
+3.3  FRIEND'S LAPTOP: connect to that hotspot network (name + password
+     from 3.2), like any Wi-Fi.
+
+3.4  MAIN LAPTOP: the hotspot address is normally  192.168.137.1
+     Check with  ipconfig : look for an adapter named like
+     "Local Area Connection* 10" with IPv4 Address 192.168.137.1.
+     Below this is called HOTSPOT_IP.
+
+3.5  MAIN LAPTOP: make sure the firewall rule from step 1.4 exists
+     (profile=any covers the hotspot network too).
+
+3.6  FRIEND'S LAPTOP: copy worker_pack from the USB drive, e.g. to
+     C:\worker_pack. If Windows SmartScreen says the app is unrecognised,
+     click "More info" > "Run anyway" (it is our own program).
+
+3.7  MAIN LAPTOP, terminal 1 - start the master (same command as 2.5,
+     choose the flood date and size for the demo):
+         .\build\master.exe --flood 2022-08-27 --points 5000 --block 100 --workers 2 --expect 97d9814b39542038
+
+3.8  MAIN LAPTOP, terminal 2 - laptop worker:
+         .\build\worker.exe --name laptop-A --threads 4
+
+3.9  FRIEND'S LAPTOP - in C:\worker_pack open cmd and run:
+         run_worker.bat HOTSPOT_IP laptop-B 4
+     e.g.  run_worker.bat 192.168.137.1 laptop-B 4
+
+3.10 Expected output on the master: as in 2.8 (both laptops are the
+     same model, so each should finish about half of the blocks).
+
+Before the demo day: do a full rehearsal of Part 3 with the friend's
+laptop at least once (Sunday), including the failure test in Part 4.
+
+
+---------------------------------------------------------------------
+PART 4 - FAILURE TEST (works in both scenarios)
+---------------------------------------------------------------------
+
+Option 1 - planned crash (repeatable, best for measurements):
+     Start ONE worker with  --die-after 3 , e.g. on the second machine:
+         worker.exe --master LAPTOP_IP:5555 --name crashing --threads 4 --die-after 3
+     It finishes 3 blocks and then crashes on purpose.
+
+Option 2 - live kill (best for the demo):
+     While the table is being computed, close the second machine's
+     worker window (or press Ctrl+C in it).
+
+Expected on the master:
+     [master] WORKER ... DEAD (connection closed): N blocks back to PENDING
+              (x in progress, y finished but lost)
+     ... the remaining worker computes those blocks ...
+     [master] blocks reassigned after failures: N
+     [master] checksum ...  MATCHES sequential baseline
+
+The same correct checksum after a crash is the proof that fault
+tolerance works.
+
+
+---------------------------------------------------------------------
+PART 5 - TROUBLESHOOTING
+---------------------------------------------------------------------
+
+"error: cannot connect to ...:5555" on the second machine
+   1. Is the master running (step 2.5 / 3.7) and showing "waiting for"?
+   2. Is the IP right? Run ipconfig on the main laptop again.
+   3. Are both machines on the same network (home Wi-Fi / hotspot)?
+   4. Firewall: redo step 1.4 (the netsh command, as administrator).
+   5. Home Wi-Fi set to Private on the main laptop (step 2.2)?
+   6. Test from the second machine in PowerShell:
+          Test-NetConnection LAPTOP_IP -Port 5555
+      "TcpTestSucceeded : True" means the network path is fine.
+
+"error: cannot open data_flood/prepared/graph_<date>.bin" on a worker
+   The pack does not contain that flood date. Remake the pack (1.3)
+   and copy it again, or use a date that is in the pack.
+
+Master prints "WORKER ... DEAD (no heartbeat)" although nothing crashed
+   The network dropped for more than 3 seconds (weak Wi-Fi). Move the
+   machines closer to the router / hotspot. Use --timeout 6 on the
+   master to be more tolerant.
+
+"checksum ... MISMATCH"
+   Master and worker use different data versions. Rebuild and remake
+   the pack (Part 1) and copy it again.
+
+Available flood dates:   2022-08-06   2022-08-15   2022-08-27   2022-08-31
+Reference checksums (contracted graph, all rows of the first K points):
+   2022-08-27, --points 2000 :  41b5b2853cc06c50
+   2022-08-27, --points 5000 :  97d9814b39542038
+For any other date or size, get the reference on the main laptop with:
+   .\build\table_omp.exe --flood DATE --points K --contracted
+and pass its last line's checksum to the master with --expect.
+
+
+---------------------------------------------------------------------
+PART 6 - DEMO-DAY CHECKLIST
+---------------------------------------------------------------------
+[ ] Both laptops charged and plugged in; sleep turned off
+[ ] Latest build + latest worker_pack copied to friend's laptop
+[ ] Firewall rule on main laptop (step 1.4)
+[ ] Hotspot on, friend's laptop connected, Test-NetConnection succeeds
+[ ] Browsers and heavy apps closed (full-size runs need ~11-12 GB RAM)
+[ ] Commands ready in a text file to copy-paste
+[ ] One full rehearsal done, including the failure test
+
+=====================================================================
+END
+=====================================================================
