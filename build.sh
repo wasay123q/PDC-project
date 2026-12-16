@@ -8,4 +8,6 @@ mkdir -p build
 FLAGS="-O3 -std=c++17 -Wall -Wextra -static"
 g++ $FLAGS src/seq/table_seq.cpp -o build/table_seq.exe
 g++ $FLAGS -fopenmp src/omp/table_omp.cpp -o build/table_omp.exe
-echo "built: $(ls build)"
+g++ $FLAGS src/dist/master.cpp -o build/master.exe -lws2_32
+g++ $FLAGS -fopenmp src/dist/worker.cpp -o build/worker.exe -lws2_32
+echo "built: $(ls build | tr '\n' ' ')"
