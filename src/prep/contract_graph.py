@@ -69,6 +69,7 @@ def main():
     passthrough[pnode] = False
     used = (outdeg + indeg) > 0
     junction = used & ~passthrough
+    junction[pnode] = True              # keep points even if flooding left them with no road at all
     print(f"{date}: {n:,} nodes -> {int(junction.sum()):,} junctions "
           f"({int(passthrough.sum()):,} pass-through removed)", flush=True)
 

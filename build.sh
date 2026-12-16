@@ -7,4 +7,5 @@ cd "$(dirname "$0")"
 mkdir -p build
 FLAGS="-O3 -std=c++17 -Wall -Wextra -static"
 g++ $FLAGS src/seq/table_seq.cpp -o build/table_seq.exe
+g++ $FLAGS -fopenmp src/omp/table_omp.cpp -o build/table_omp.exe
 echo "built: $(ls build)"

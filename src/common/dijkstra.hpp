@@ -24,7 +24,9 @@ public:
 
     // Shortest travel times from `src`; stops once every target junction is settled.
     // Returns the number of junctions settled (a measure of the work done).
-    uint32_t run(uint32_t src, const Targets& t) {
+    // `work`, if given, is incremented once per edge examined (used by the false-sharing experiment;
+    // volatile so every increment really goes to memory).
+    uint32_t run(uint32_t src, const Targets& t, volatile uint64_t* work = nullptr) {
         for (uint32_t v : touched_) dist_[v] = INF;
         touched_.clear();
         using Item = std::pair<uint32_t, uint32_t>;                     // (distance, node)
@@ -37,6 +39,7 @@ public:
             ++settled;
             if (t.is_target[u] && --left == 0) break;
             for (uint32_t e = g_.off[u]; e < g_.off[u + 1]; ++e) {
+                if (work) *work = *work + 1;
                 if (g_.w[e] == INF) continue;                             // flooded road
                 uint32_t nd = d + g_.w[e], v = g_.to[e];
                 if (nd < dist_[v]) {
