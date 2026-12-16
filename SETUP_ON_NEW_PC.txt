@@ -126,9 +126,10 @@ Step 4.2  Download the road data (about 159 MB)
     Or in a browser: open the link above and save the file into
     data_flood\osm\
 
-Step 4.3  Check disk space
-    Each laptop needs about 10 GB free for Part 3 (its own table blocks
-    plus a backup copy of a peer's blocks). Free space early.
+Step 4.3  Check disk space and RAM
+    About 1-2 GB free disk per machine is enough (no table replicas).
+    Full 60,000-point runs use about 11-12 GB of the 16 GB RAM per
+    machine: close browsers and other heavy programs during those runs.
 
 
 ---------------------------------------------------------------------
@@ -206,10 +207,24 @@ Rules:
 7. WHAT TO DO NEXT (current open tasks, December 2026)
 ---------------------------------------------------------------------
 
-Waiting on the professor:
-  - Approval of this project (Domain E, own proposal).
-  - Whether a virtual machine can be the 3rd node (only 2 laptops at demo).
-  - Revised deadlines for Parts 2 and 3.
+Status (16 Dec 2026):
+  - Project APPROVED by the professor.
+  - DEADLINE: everything complete by Sunday 20 Dec 2026, 11:59 pm.
+    Evaluations Monday 21 - Wednesday 23 Dec. ONE final report only.
+  - Cluster: 2 machines, 2 worker processes each (4 workers).
+    Development: Abdul Wasay's laptop + home desktop on home Wi-Fi.
+    Demo day: Abdul Wasay's laptop (on university Wi-Fi, sharing a
+    Windows Mobile Hotspot) + a teammate's laptop joined to that hotspot.
+  - Build order: backbone first (tested via terminal logs), web
+    dashboard last. See README.md section 12 for the day plan.
+
+Demo-day networking checklist:
+  - Laptop 1: Settings > Network > Mobile hotspot > On. Its address on
+    the hotspot is normally 192.168.137.1 (check with "ipconfig").
+  - Laptop 2: connect to that hotspot; put Laptop 1's hotspot IP in the
+    worker config.
+  - Allow the project's TCP port in Windows Firewall on BOTH laptops.
+  - Keep both laptops on chargers; turn off sleep during the demo.
 
 First Part 2 tasks (see README.md section 12 for the full list):
   1. Download and inspect the 2022 flood-extent data.     (Ahsan)

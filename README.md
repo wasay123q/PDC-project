@@ -18,7 +18,9 @@ In the 2022 monsoon floods about one third of Pakistan was under water, and 13,0
 | Item | Status |
 |---|---|
 | Original project (frequent itemset mining / Apriori on Instacart) | **Rejected** by the professor at the Part 1 review ("textbook exercise"). All files deleted. |
-| New project chosen (this one) | Done — needs professor's formal approval |
+| New project chosen (this one) | **Approved by the professor** |
+| Final deadline | **Sunday 20 Dec 2026, 11:59 pm** — everything complete. Evaluations Mon 21 – Wed 23 Dec |
+| Deliverable | **One final report** (no separate Part 2 / Part 3 reports), code, live demo, individual viva |
 | Revised Part 1 design report | **Done** — `Part1_Flood/CCP_Part1_Design_Report_Flood_Routing.pdf` (8 pages) |
 | OpenStreetMap road data for Pakistan | **Downloaded and profiled** (`data_flood/osm/`, not in Git — see §6) |
 | 2022 flood-extent data | **Not downloaded yet** |
@@ -27,10 +29,13 @@ In the 2022 monsoon floods about one third of Pakistan was under water, and 13,0
 | Part 3 code (distributed, fault tolerance, experiments) | **Not started** |
 | Viva preparation guide for this project | Not written |
 
-Open questions to resolve with the professor:
-1. Approval of this project as a Domain E (own proposal).
-2. Only **2 laptops** are available at the demo, but the brief requires **≥ 3 nodes**. Plan: a virtual machine on the second laptop as the third node (the brief allows VMs; containers on one host need approval). Confirm this is acceptable.
-3. Revised deadlines for Parts 2 and 3 (original: Part 1 – 7 Dec, Part 2 – 14 Dec, Part 3 – 21 Dec 2026).
+Decisions made after approval (16 Dec 2026):
+1. **Two physical machines only.** The third member's laptop has too little RAM (4–6 GB) to be a useful node; we will explain this to the professor. The system is designed for **2 laptops × 2 worker processes = 4 workers**. Note: the brief asks for ≥ 3 nodes, so this may cost some marks.
+2. **Development/testing cluster:** Abdul Wasay's laptop (master + 2 workers) + the desktop PC (2 workers) on the home Wi-Fi. On the demo day the desktop is replaced by a teammate's laptop; only the IP address in the config changes.
+3. **Demo network:** the primary laptop joins university Wi-Fi and turns on its Windows Mobile Hotspot; the second laptop connects to that hotspot.
+4. **Fault tolerance simplified:** no disk replicas. If a worker dies, its unfinished and finished row blocks are **recomputed** by surviving workers (rows are deterministic, so results are identical). Recorded as a design change from Part 1 to save time and disk.
+5. **Presentation:** the engine runs from the console (logs show assignment, heartbeats, recovery). A small **web dashboard** (live worker status + map of flooded roads, depots and routes) is built **last**, after the backbone works.
+6. **OpenMP is kept** (mandatory in the brief): parallel Dijkstra searches inside each worker.
 
 ---
 
@@ -38,7 +43,7 @@ Open questions to resolve with the professor:
 
 The brief is `CCP_Parallel_Distributed_Computing (1).docx` in this folder. Summary of the hard requirements:
 
-- **Three parts:** Part 1 design report (30 marks), Part 2 sequential + shared-memory implementation (30), Part 3 distribution, fault tolerance and evaluation (40). Live demo (5–7 min) and **individual viva** in Part 3.
+- **Three parts:** Part 1 design report (30 marks), Part 2 sequential + shared-memory implementation (30), Part 3 distribution, fault tolerance and evaluation (40). Live demo (5–7 min) and **individual viva** in Part 3. *(Revised by the professor: everything is due Sunday 20 Dec 2026, 11:59 pm, as one final report plus code; the rubric content of Parts 2 and 3 still applies.)*
 - **Dataset:** ≥ 1 GB or ≥ 10 million records, public or produced by a submitted generator script.
 - **Sequential baseline** used to verify correctness and compute speedup.
 - **Shared-memory parallelism** within a node (we use OpenMP).
@@ -177,9 +182,9 @@ Sindh is approximated by the bounding box lon 66.4–71.2, lat 23.6–28.6 (to b
 ### 7.5 Fault tolerance
 - **Failure model:** crash-stop of one worker process, VM or node. Master failure, corrupted data and malicious nodes are out of scope.
 - **Detection:** heartbeat every 1 s; dead after 3 missed beats or immediately on socket close.
-- **Replication:** every finished row block is written to its owner's disk **and copied to one peer's disk**.
-- **Recovery:** in-progress blocks return to PENDING and are recomputed by survivors; the dead worker's finished blocks are loaded by survivors from the replica; its districts are reassigned in Stage 2.
-- **Capacity rule:** table size is chosen so the surviving nodes can still hold it (14.4 GB over 3 workers leaves room for one failure) — our fault-tolerance vs problem-size trade-off.
+- **Recovery (revised 16 Dec):** no disk replicas. A dead worker's row blocks (in progress **and** finished) return to PENDING and are **recomputed** by surviving workers; its districts are reassigned in Stage 2. *(Part 1 planned peer-disk replication; dropped to save time and ~14 GB of disk per laptop.)*
+- **Two-laptop layout:** each laptop runs **2 worker processes** (4 workers, each holding ¼ of the table, 2 OpenMP threads each). Killing one worker process frees its memory, so the other worker on the same laptop can absorb its rows — the full instance survives a **process** failure live.
+- **Capacity rule:** losing a **whole laptop** is survivable only when the table fits on the remaining machine (5,000- and 20,000-point instances). For the 60,000-point instance that is physically impossible with 2 machines — this is our fault-tolerance vs problem-size trade-off.
 - **Consistency:** a block/region result is accepted only once; late duplicates are dropped. Rows are deterministic, so recomputed rows equal lost ones.
 
 ### 7.6 Correctness strategy
@@ -194,13 +199,15 @@ Sindh is approximated by the bounding box lon 66.4–71.2, lat 23.6–28.6 (to b
 
 | Machine | CPU | RAM | Role |
 |---|---|---|---|
-| Laptop 1 | Intel Core i7 7th gen (2 cores / 4 threads) | 16 GB | Master + worker; development |
-| Laptop 2 | Intel Core i7 7th gen (2 cores / 4 threads) | 16 GB | Worker; hosts a VM as the 3rd node at the demo |
-| Desktop | AMD Ryzen 5 3600 (6 cores / 12 threads) + RTX 3060 12 GB | (to confirm) | 3rd physical node for scaling experiments only |
+| Laptop 1 (Abdul Wasay) | Intel Core i7 7th gen (2 cores / 4 threads) | 16 GB | Master + 2 workers; development; **hotspot host on demo day** |
+| Desktop (home) | AMD Ryzen 5 3600 (6 cores / 12 threads) + RTX 3060 12 GB | 16 GB | 2nd node during development and experiments (home Wi-Fi) |
+| Laptop 2 (teammate) | Intel Core i7 7th gen (2 cores / 4 threads) | 16 GB | 2nd node **on the demo day only** (connects to Laptop 1's hotspot) |
 
 Constraints:
-- Each laptop needs **~10 GB free disk** for its own row blocks plus a peer's replica.
-- Prefer **wired LAN** for timed runs; Wi-Fi is slow and variable. Open one fixed TCP port in the firewall and test connectivity early.
+- About **1–2 GB free disk** per machine is enough (no table replicas).
+- During full 60,000-point runs each laptop uses ~11–12 GB of RAM: close browsers and other heavy programs.
+- Workers are built as **standalone static `.exe` files**, so the teammate's laptop needs no compiler, only the copied files and data.
+- Open one fixed TCP port in Windows Firewall on both machines and test connectivity before the demo. **Rehearse on the teammate's laptop before Monday.**
 
 ### Development environment (Windows, native)
 - **Do not use WSL on Abdul Wasay's laptop** — it is reserved for another purpose. Build natively on Windows.
@@ -289,6 +296,18 @@ All members write the reports and **must be able to explain the whole system** (
 
 ## 12. Roadmap / task checklist
 
+**Day plan to the Sunday 20 Dec deadline**
+
+| Day | Work |
+|---|---|
+| Wed 16 | Download + check flood and WorldPop data; Stage 0 pipeline (binary graph, flood closures, points, depots) |
+| Thu 17 | C++ sequential Dijkstra table → OpenMP version; verify rows against SciPy; master/worker on localhost |
+| Fri 18 | Distributed table (row blocks, owner-computes), heartbeats, recovery; localhost then laptop + desktop; **long experiment runs overnight** |
+| Sat 19 | Routing (savings + LNS per district, border swaps), validator, repair-priority insights; then web dashboard |
+| Sun 20 | Experiments and plots, final report, README, **rehearsal on teammate's laptop** |
+
+Order of work: **backbone first, tested through terminal logs; dashboard last.**
+
 **Part 2 — sequential and shared memory**
 - [ ] Download and inspect flood-extent data (pick the source that matches roads best)
 - [ ] Download WorldPop for Pakistan; count populated 1 km cells in Sindh
@@ -300,12 +319,13 @@ All members write the reports and **must be able to explain the whole system** (
 
 **Part 3 — distributed and fault tolerance**
 - [ ] Master/worker over TCP; row-block assignment; owner-computes storage
-- [ ] Replication of finished blocks to a peer's disk; heartbeat; reassignment and reload
+- [ ] Heartbeat; reassignment and recomputation of a dead worker's blocks (2 workers per laptop)
 - [ ] Stage 2 Design A with border exchange; Design B for comparison
 - [ ] Strong scaling (1/2/3 nodes, 20k points), weak scaling (20k points per node), memory-limit experiment (60k on 1 laptop vs cluster)
 - [ ] Recovery experiment: kill a worker in Stage 1 and in Stage 2; measure overhead
 - [ ] Stage 3 insights: repair priority, unreachable points, depot gaps
-- [ ] Final report (≤ 12 pages), Git history, demo rehearsal, viva guide
+- [ ] Web dashboard (live worker status + map of flooded roads, depots, routes) — after the backbone works
+- [ ] One final report (≤ 12 pages), Git history, demo rehearsal on teammate's laptop, viva guide
 
 ---
 
