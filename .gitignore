@@ -11,6 +11,12 @@
 data_flood/osm/
 data_flood/flood/
 data_flood/worldpop/
+data_flood/population/
+data_flood/boundaries/
+data_flood/prepared/
+*.gdb/
+*.gpkg.gz
+*.npz
 data/raw/
 
 # ---- Generated binaries, tables and checkpoints ----
