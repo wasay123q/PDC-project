@@ -59,3 +59,8 @@ desktop.ini
 
 # ---- Deploy packs (built by scripts/make_deploy.sh) ----
 deploy/
+
+# ---- Generated run outputs (timing CSVs in results/timings/ ARE committed) ----
+results/plan_*.csv
+results/cutoff_*.csv
+results/logs/
