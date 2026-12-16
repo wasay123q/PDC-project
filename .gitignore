@@ -56,3 +56,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# ---- Deploy packs (built by scripts/make_deploy.sh) ----
+deploy/
