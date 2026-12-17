@@ -19,8 +19,10 @@ project, the compiler and all the data. The second machine only needs a
 small folder (about 15-50 MB) with worker.exe and the flood data.
 It does NOT need MSYS2, Python, Git or the project.
 
-All commands below are for PowerShell or Command Prompt (cmd).
-In Git Bash, write ./build/master.exe instead of .\build\master.exe
+All commands below are for PowerShell (VS Code terminal) or Command Prompt.
+
+WARNING: do NOT type "bash ..." in PowerShell. On the main laptop "bash"
+starts WSL, which must not be used. Use the .bat files below instead.
 
 
 ---------------------------------------------------------------------
@@ -29,13 +31,15 @@ PART 1 - PREPARE (on the MAIN LAPTOP, once, and again after code changes)
 
 1.1  Open a terminal in the project folder:   E:\PDC project
 
-1.2  Build the programs (Git Bash):
-         bash build.sh
-     Expected last line:
-         built: master.exe route_seq.exe table_omp.exe table_seq.exe worker.exe
+1.2  Build the programs:
+         .uild.bat
+     Expected: "Building ..." lines, then "BUILD OK" and the list
+         master.exe  route_seq.exe  table_omp.exe  table_seq.exe  worker.exe
+     (Only needed after the C++ code changes. If build\ already has these
+     files from the latest code, you can skip this step.)
 
-1.3  Make the worker pack for the second machine (Git Bash):
-         bash scripts/make_deploy.sh
+1.3  Make the worker pack for the second machine:
+         .\make_deploy.bat
      This creates:   E:\PDC project\deploy\worker_pack
      containing worker.exe, run_worker.bat and data_flood\prepared\
      (graph and points files for every flood date).
