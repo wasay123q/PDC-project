@@ -9,6 +9,7 @@ if exist deploy\worker_pack rmdir /s /q deploy\worker_pack
 mkdir deploy\worker_pack\data_flood\prepared
 copy /y build\worker.exe deploy\worker_pack\ >nul
 copy /y build\table_omp.exe deploy\worker_pack\ >nul
+copy /y build\route_seq.exe deploy\worker_pack\ >nul
 copy /y scripts\run_experiments.ps1 deploy\worker_pack\ >nul
 copy /y data_flood\prepared\graph_20*.bin deploy\worker_pack\data_flood\prepared\ >nul
 copy /y data_flood\prepared\points_20*.bin deploy\worker_pack\data_flood\prepared\ >nul

@@ -37,10 +37,9 @@ int main(int argc, char** argv) {
         Graph g = load_graph(dir + "/graph_" + flood + ".bin");
         Points P = load_points(dir + "/points_" + flood + ".bin", K);
         Targets T(g, P);
-        std::vector<uint32_t> depots(P.D), drow;
-        for (uint32_t d = 0; d < P.D; ++d) depots[d] = d;
-        rows_from(g, P, T, depots, drow);
-        std::vector<int> region = assign_regions(P, drow);
+        std::vector<uint32_t> drow, dback;
+        depot_rows_both(g, P, T, drow, dback);
+        std::vector<int> region = assign_regions(P, drow, dback);
         std::vector<uint32_t> no_depot;
         for (uint32_t j = 0; j < P.N; ++j) if (region[j] < 0) no_depot.push_back(j);
         std::printf("flood %s: %u points, %u depots, %d threads, capacity %u, LNS %u iterations\n",

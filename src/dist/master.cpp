@@ -104,10 +104,9 @@ int main(int argc, char** argv) {
         } else {                                     // depot rows -> service regions (master does this itself)
             Graph g = load_graph(dir + "/graph_" + flood + ".bin");
             Targets T(g, P);
-            std::vector<uint32_t> depots(P.D);
-            for (uint32_t d = 0; d < P.D; ++d) depots[d] = d;
-            rows_from(g, P, T, depots, depot_rows);
-            std::vector<int> region = assign_regions(P, depot_rows);
+            std::vector<uint32_t> depot_back;
+            depot_rows_both(g, P, T, depot_rows, depot_back);
+            std::vector<int> region = assign_regions(P, depot_rows, depot_back);
             for (uint32_t j = 0; j < P.N; ++j) if (region[j] < 0) no_depot.push_back(j);
             for (uint32_t d = 0; d < P.D; ++d) { Task t; t.region = d; t.cand = region_points(P, region, d); tasks.push_back(t); }
         }

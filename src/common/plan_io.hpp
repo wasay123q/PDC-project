@@ -19,7 +19,7 @@ inline PlanTotals write_plan(const std::string& plan_path, const std::string& cu
     std::fprintf(pf, "region,route,stop,point,arrival_ds\n");
     FILE* cf = open_or_die(cut_path, "w");
     std::fprintf(cf, "point,reason,depot\n");
-    for (uint32_t j : no_depot) { std::fprintf(cf, "%u,no depot reaches it,-1\n", j); ++tot.cut; tot.cut_pop += P.pop[j]; }
+    for (uint32_t j : no_depot) { std::fprintf(cf, "%u,no depot with a round trip,-1\n", j); ++tot.cut; tot.cut_pop += P.pop[j]; }
     for (const RegionResult& r : results) {
         for (uint32_t j : r.cut) { std::fprintf(cf, "%u,cannot return to depot,%u\n", j, r.region); ++tot.cut; tot.cut_pop += P.pop[j]; }
         for (size_t i = 0; i < r.plan.routes.size(); ++i)

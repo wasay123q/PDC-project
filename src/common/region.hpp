@@ -31,13 +31,41 @@ inline void rows_from(const Graph& g, const Points& P, const Targets& T, const s
     }
 }
 
-// Service region of every point: the depot with the smallest depot->point time (-1 = no depot reaches it).
-inline std::vector<int> assign_regions(const Points& P, const std::vector<uint32_t>& depot_rows) {
+// The road graph with every edge reversed: a search from a depot on it gives point -> depot times.
+inline Graph reverse_graph(const Graph& g) {
+    Graph r; r.n = g.n; r.m = g.m;
+    r.off.assign(g.n + 1, 0); r.to.resize(g.m); r.w.resize(g.m);
+    for (uint32_t e = 0; e < g.m; ++e) ++r.off[g.to[e] + 1];
+    for (uint32_t v = 0; v < g.n; ++v) r.off[v + 1] += r.off[v];
+    std::vector<uint32_t> pos(r.off.begin(), r.off.end() - 1);
+    for (uint32_t u = 0; u < g.n; ++u)
+        for (uint32_t e = g.off[u]; e < g.off[u + 1]; ++e) { uint32_t k = pos[g.to[e]]++; r.to[k] = u; r.w[k] = g.w[e]; }
+    return r;
+}
+
+// Depot rows in both directions: out[d*N+j] = depot d -> point j, back[d*N+j] = point j -> depot d.
+inline void depot_rows_both(const Graph& g, const Points& P, const Targets& T,
+                            std::vector<uint32_t>& out, std::vector<uint32_t>& back) {
+    std::vector<uint32_t> depots(P.D);
+    for (uint32_t d = 0; d < P.D; ++d) depots[d] = d;
+    rows_from(g, P, T, depots, out);
+    Graph rg = reverse_graph(g);
+    rows_from(rg, P, T, depots, back);
+}
+
+// Service region of every point: the depot with the shortest ROUND TRIP (depot -> point -> depot),
+// among depots that can both reach the point and be reached from it. -1 = no such depot (cut off).
+// (A depot whose incoming roads are flooded can send trucks out but never get them back.)
+inline std::vector<int> assign_regions(const Points& P, const std::vector<uint32_t>& out,
+                                       const std::vector<uint32_t>& back) {
     std::vector<int> region(P.N, -1);
     for (uint32_t j = 0; j < P.N; ++j) {
-        uint32_t best = INF;
-        for (uint32_t d = 0; d < P.D; ++d)
-            if (depot_rows[size_t(d) * P.N + j] < best) { best = depot_rows[size_t(d) * P.N + j]; region[j] = int(d); }
+        uint64_t best = UINT64_MAX;
+        for (uint32_t d = 0; d < P.D; ++d) {
+            uint32_t a = out[size_t(d) * P.N + j], b = back[size_t(d) * P.N + j];
+            if (a == INF || b == INF) continue;
+            if (uint64_t(a) + b < best) { best = uint64_t(a) + b; region[j] = int(d); }
+        }
     }
     return region;
 }

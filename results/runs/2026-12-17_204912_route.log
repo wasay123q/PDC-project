@@ -1,0 +1,58 @@
+[master] mode route, flood 2022-08-27: 60333 points, 22 depots -> 22 regions (largest 5128 points), 4637 points reached by no depot; setup 0.78 s; waiting for 2 workers on port 5555
+[master] worker laptop joined (4 threads, memory limit 11.9 GB)
+[master] worker desktop joined (12 threads, memory limit 12.0 GB)
+[master] 2 workers ready: starting
+[master] region  9 ( 5128 points) -> laptop
+[master] region 14 ( 3946 points) -> desktop
+[master] region 14 done by desktop    rows   22.9 s + routing   0.9 s:  3946 served,   0 cut,   29 full trips +  473 routes   (1/22)
+[master] region  2 ( 3633 points) -> desktop
+[master] region  2 done by desktop    rows   19.3 s + routing   0.7 s:  3633 served,   0 cut,   17 full trips +  387 routes   (2/22)
+[master] region 10 ( 3448 points) -> desktop
+[master] region 10 done by desktop    rows   18.7 s + routing   0.6 s:  3448 served,   0 cut,    9 full trips +  321 routes   (3/22)
+[master] region 11 ( 3439 points) -> desktop
+[master] region 11 done by desktop    rows   18.5 s + routing   0.7 s:  3439 served,   0 cut,    7 full trips +  370 routes   (4/22)
+[master] region 19 ( 3436 points) -> desktop
+[master] region 19 done by desktop    rows   18.8 s + routing   0.7 s:  3436 served,   0 cut,   45 full trips +  505 routes   (5/22)
+[master] region 13 ( 3341 points) -> desktop
+[master] region 13 done by desktop    rows   19.7 s + routing   0.7 s:  3340 served,   1 cut,   39 full trips +  482 routes   (6/22)
+[master] region 16 ( 3188 points) -> desktop
+[master] region 16 done by desktop    rows   17.1 s + routing   0.6 s:  3085 served, 103 cut,  152 full trips +  622 routes   (7/22)
+[master] region 20 ( 3072 points) -> desktop
+[master] region 20 done by desktop    rows   17.1 s + routing   0.6 s:  3072 served,   0 cut,  130 full trips +  576 routes   (8/22)
+[master] region  3 ( 2546 points) -> desktop
+[master] region  9 done by laptop     rows  170.8 s + routing   1.9 s:  5128 served,   0 cut,   48 full trips +  688 routes   (9/22)
+[master] region  1 ( 2537 points) -> laptop
+[master] region  3 done by desktop    rows   13.7 s + routing   0.5 s:  2546 served,   0 cut,    9 full trips +  290 routes   (10/22)
+[master] region 15 ( 2475 points) -> desktop
+[master] region 15 done by desktop    rows   14.3 s + routing   0.4 s:  2475 served,   0 cut,   38 full trips +  429 routes   (11/22)
+[master] region  4 ( 2458 points) -> desktop
+[master] region  4 done by desktop    rows   13.7 s + routing   0.4 s:  2458 served,   0 cut,   15 full trips +  305 routes   (12/22)
+[master] region 21 ( 2111 points) -> desktop
+[master] region 21 done by desktop    rows   11.8 s + routing   0.3 s:  2111 served,   0 cut,   33 full trips +  276 routes   (13/22)
+[master] region  5 ( 1868 points) -> desktop
+[master] region  5 done by desktop    rows   10.5 s + routing   0.2 s:  1867 served,   1 cut,  313 full trips +  303 routes   (14/22)
+[master] region  0 ( 1803 points) -> desktop
+[master] region  0 done by desktop    rows   10.3 s + routing   0.2 s:  1803 served,   0 cut,   19 full trips +  262 routes   (15/22)
+[master] region 17 ( 1585 points) -> desktop
+[master] region 17 done by desktop    rows    8.8 s + routing   0.1 s:  1585 served,   0 cut,   16 full trips +  225 routes   (16/22)
+[master] region 18 ( 1511 points) -> desktop
+[master] region  1 done by laptop     rows   82.1 s + routing   1.4 s:  2536 served,   1 cut, 3648 full trips +  922 routes   (17/22)
+[master] region  6 ( 1300 points) -> laptop
+[master] region 18 done by desktop    rows    8.4 s + routing   0.3 s:  1511 served,   0 cut,   64 full trips +  282 routes   (18/22)
+[master] region  7 ( 1230 points) -> desktop
+[master] region  7 done by desktop    rows    6.8 s + routing   0.1 s:  1230 served,   0 cut,    3 full trips +  125 routes   (19/22)
+[master] region  8 ( 1004 points) -> desktop
+[master] region  8 done by desktop    rows    5.8 s + routing   0.1 s:  1004 served,   0 cut,  177 full trips +  198 routes   (20/22)
+[master] region 12 (  615 points) -> desktop
+[master] region 12 done by desktop    rows    3.6 s + routing   0.1 s:   615 served,   0 cut,   17 full trips +  107 routes   (21/22)
+[master] region  6 done by laptop     rows   42.0 s + routing   0.0 s:    10 served, 1290 cut,    6 full trips +    5 routes   (22/22)
+
+[master] PLAN COMPLETE in 298.84 s (+ 0.78 s setup)
+[master] 54278 points served (43.99 M people), 6307574 packs, 4834 full trips + 8153 routes, 16982 truck-hours
+[master] cut off: 6033 points, 3257867 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) b939365671543d5f
+[master] tasks reassigned after failures: 0, late duplicates dropped: 0
+[master]   laptop         alive  8965 rows (2164 MB held), compute 298.2 s, idle/comm 0.6 s
+[master]   desktop        alive 46709 rows (11272 MB held), compute 268.3 s, idle/comm 30.5 s
+[master] plan fingerprint c166107f44326a6c
+[master] log saved to results/runs/2026-12-17_204912_route.log
