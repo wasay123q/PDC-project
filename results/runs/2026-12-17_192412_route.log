@@ -1,0 +1,60 @@
+[master] mode route, flood 2022-08-27: 3000 points, 22 depots -> 22 regions (largest 269 points), 216 points reached by no depot; setup 1.04 s; waiting for 2 workers on port 5555
+[master] worker w2-crashes joined (2 threads)
+[master] worker w1 joined (2 threads)
+[master] 2 workers ready: starting
+[master] region  9 (  269 points) -> w2-crashes
+[master] region 14 (  202 points) -> w1
+[master] region 14 done by w1         rows   14.5 s + routing   0.1 s:   202 served,   0 cut,    3 full trips +   27 routes   (1/22)
+[master] region 11 (  190 points) -> w1
+[master] region  9 done by w2-crashes rows   18.5 s + routing   0.1 s:   269 served,   0 cut,    4 full trips +   38 routes   (2/22)
+[master] region  2 (  173 points) -> w2-crashes
+[master] region 11 done by w1         rows   12.7 s + routing   0.1 s:   190 served,   0 cut,    0 full trips +   19 routes   (3/22)
+[master] region 19 (  168 points) -> w1
+[master] region  2 done by w2-crashes rows   11.9 s + routing   0.1 s:   173 served,   0 cut,    0 full trips +   19 routes   (4/22)
+[master] region 16 (  160 points) -> w2-crashes
+[master] WORKER w2-crashes DEAD (connection closed): 1 tasks back to PENDING (1 in progress, 0 finished but lost)
+[master] region 19 done by w1         rows   10.5 s + routing   0.0 s:   168 served,   0 cut,    1 full trips +   27 routes   (5/22)
+[master] region 16 (  160 points) -> w1
+[master] region 16 done by w1         rows    8.4 s + routing   0.0 s:   156 served,   4 cut,   10 full trips +   32 routes   (6/22)
+[master] region 10 (  156 points) -> w1
+[master] region 10 done by w1         rows    8.1 s + routing   0.1 s:   156 served,   0 cut,    0 full trips +   16 routes   (7/22)
+[master] region 13 (  148 points) -> w1
+[master] region 13 done by w1         rows    8.4 s + routing   0.0 s:   148 served,   0 cut,    0 full trips +   23 routes   (8/22)
+[master] region 20 (  142 points) -> w1
+[master] region 20 done by w1         rows    7.6 s + routing   0.0 s:   142 served,   0 cut,    4 full trips +   26 routes   (9/22)
+[master] region  4 (  139 points) -> w1
+[master] region  4 done by w1         rows    7.3 s + routing   0.0 s:   139 served,   0 cut,    1 full trips +   18 routes   (10/22)
+[master] region  1 (  126 points) -> w1
+[master] region  1 done by w1         rows    7.1 s + routing   0.1 s:   126 served,   0 cut,  175 full trips +   43 routes   (11/22)
+[master] region  3 (  124 points) -> w1
+[master] region  3 done by w1         rows    6.3 s + routing   0.0 s:   124 served,   0 cut,    1 full trips +   14 routes   (12/22)
+[master] region 15 (  116 points) -> w1
+[master] region 15 done by w1         rows    6.4 s + routing   0.0 s:   116 served,   0 cut,    1 full trips +   19 routes   (13/22)
+[master] region 21 (  107 points) -> w1
+[master] region 21 done by w1         rows    5.7 s + routing   0.0 s:   107 served,   0 cut,    0 full trips +   16 routes   (14/22)
+[master] region  0 (   89 points) -> w1
+[master] region  0 done by w1         rows    4.9 s + routing   0.0 s:    89 served,   0 cut,    1 full trips +   14 routes   (15/22)
+[master] region  5 (   86 points) -> w1
+[master] region  5 done by w1         rows    4.5 s + routing   0.0 s:    86 served,   0 cut,    5 full trips +    9 routes   (16/22)
+[master] region  6 (   81 points) -> w1
+[master] region  6 done by w1         rows    4.1 s + routing   0.0 s:     2 served,  79 cut,    3 full trips +    2 routes   (17/22)
+[master] region 18 (   77 points) -> w1
+[master] region 18 done by w1         rows    4.1 s + routing   0.0 s:    77 served,   0 cut,    8 full trips +   16 routes   (18/22)
+[master] region 17 (   68 points) -> w1
+[master] region 17 done by w1         rows    3.5 s + routing   0.0 s:    68 served,   0 cut,    1 full trips +   11 routes   (19/22)
+[master] region  7 (   59 points) -> w1
+[master] region  7 done by w1         rows    3.1 s + routing   0.0 s:    59 served,   0 cut,    0 full trips +    8 routes   (20/22)
+[master] region  8 (   45 points) -> w1
+[master] region  8 done by w1         rows    2.4 s + routing   0.0 s:    45 served,   0 cut,    7 full trips +   12 routes   (21/22)
+[master] region 12 (   37 points) -> w1
+[master] region 12 done by w1         rows    2.1 s + routing   0.0 s:    37 served,   0 cut,    3 full trips +    5 routes   (22/22)
+
+[master] PLAN COMPLETE in 134.86 s (+ 1.04 s setup)
+[master] 2679 points served (2.12 M people), 304623 packs, 228 full trips + 414 routes, 1219 truck-hours
+[master] cut off: 299 points, 168600 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) 8c8b3fa97fef21f6
+[master] tasks reassigned after failures: 1, late duplicates dropped: 0
+[master]   w2-crashes     DEAD    442 rows (5 MB held), compute 30.5 s, idle/comm 0.0 s
+[master]   w1             alive  2320 rows (28 MB held), compute 132.7 s, idle/comm 2.2 s
+[master] plan fingerprint c46ab854347b5d67  MATCHES sequential baseline
+[master] log saved to results/runs/2026-12-17_192412_route.log

@@ -1,0 +1,3 @@
+timestamp,tag,mode,flood,points,workers,total_threads,wall_s,setup_s,reassigned,result,expected,match,worker_detail
+2026-12-17_192219,localhost-route-test,route,2022-08-27,3000,w1+w2,4,99.163,0.954,0,c46ab854347b5d67,c46ab854347b5d67,MATCH,w1:2:1379:97.2 w2:2:1383:97.5
+2026-12-17_192412,localhost-route-crash,route,2022-08-27,3000,w2-crashes+w1,4,134.856,1.044,1,c46ab854347b5d67,c46ab854347b5d67,MATCH,w2-crashes:2:442:30.5 w1:2:2320:132.7
