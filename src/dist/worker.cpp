@@ -15,6 +15,7 @@
 #include "../common/data.hpp"
 #include "../common/dijkstra.hpp"
 #include "../common/net.hpp"
+#include "../common/region.hpp"
 
 static double now_s() {
     return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -104,8 +105,33 @@ int main(int argc, char** argv) {
                     std::fflush(stdout);
                     std::_Exit(3);                              // no goodbye, like a real crash
                 }
+            } else if (m.type == MSG_ASSIGN_REGION) {
+                Reader rd(m.payload.data(), m.payload.size());
+                uint32_t region = rd.get<uint32_t>();
+                RouteParams prm;
+                prm.capacity = rd.get<uint32_t>(); prm.household = rd.get<uint32_t>();
+                prm.neighbours = rd.get<uint32_t>(); prm.lns_iters = rd.get<uint32_t>(); prm.destroy = rd.get<uint32_t>();
+                std::vector<uint32_t> cand = rd.get_vec();
+                std::printf("[%s] region %u: %zu points - computing travel times ...\n", name.c_str(), region, cand.size());
+                std::fflush(stdout);
+                std::vector<uint32_t> depot_row(p.N);
+                { Dijkstra dj(g); dj.run(p.node[region], *t); dj.row(p, depot_row.data()); }
+                std::vector<uint32_t>& kept = rows[region];  // the region's table rows stay in this worker's memory
+                RegionResult res = process_region(g, p, *t, region, depot_row, cand, prm, &kept);
+                std::vector<uint8_t> payload = encode_result(res);
+                send_locked(MSG_REGION_DONE, payload.data(), uint32_t(payload.size()));
+                ++blocks_done;
+                size_t held = 0; for (auto& kv : rows) held += kv.second.size();
+                std::printf("[%s] region %u done: rows %.1f s, routing %.1f s, %zu routes; holding %.0f MB of table rows\n",
+                            name.c_str(), region, res.rows_s, res.solve_s, res.plan.routes.size(), held * 4 / 1e6);
+                std::fflush(stdout);
+                if (die_after >= 0 && blocks_done >= die_after) {
+                    std::printf("[%s] --die-after %d reached: crashing on purpose\n", name.c_str(), die_after);
+                    std::fflush(stdout);
+                    std::_Exit(3);
+                }
             } else if (m.type == MSG_SHUTDOWN) {
-                std::printf("[%s] shutdown received; held %zu blocks\n", name.c_str(), rows.size());
+                std::printf("[%s] shutdown received; held %zu tasks\n", name.c_str(), rows.size());
                 break;
             }
         }

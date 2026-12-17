@@ -9,6 +9,6 @@ FLAGS="-O3 -std=c++17 -Wall -Wextra -static"
 g++ $FLAGS src/seq/table_seq.cpp -o build/table_seq.exe
 g++ $FLAGS -fopenmp src/omp/table_omp.cpp -o build/table_omp.exe
 g++ $FLAGS -fopenmp src/seq/route_seq.cpp -o build/route_seq.exe
-g++ $FLAGS src/dist/master.cpp -o build/master.exe -lws2_32
+g++ $FLAGS -fopenmp src/dist/master.cpp -o build/master.exe -lws2_32
 g++ $FLAGS -fopenmp src/dist/worker.cpp -o build/worker.exe -lws2_32
 echo "built: $(ls build | tr '\n' ' ')"
