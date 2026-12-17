@@ -1,6 +1,7 @@
 // Stage 1 worker: computes row blocks of the travel-time table and keeps them in its own memory.
 //
-// Usage: worker --master HOST[:PORT] [--name NAME] [--threads T] [--data DIR] [--die-after B]
+// Usage: worker --master HOST[:PORT] [--name NAME] [--threads T] [--data DIR] [--die-after B] [--mem-gb G]
+//   --mem-gb G     memory this worker may fill with table rows (default 70% of RAM); the master respects it
 //   --die-after B  crash on purpose after finishing B blocks (repeatable failure test)
 #include <omp.h>
 #include <atomic>
@@ -24,6 +25,7 @@ static double now_s() {
 int main(int argc, char** argv) {
     std::string master = "127.0.0.1", name, dir = "data_flood/prepared";
     int threads = omp_get_max_threads(), die_after = -1;
+    double mem_gb = 0;                                       // 0 = 70% of physical RAM
     uint16_t port = 5555;
     for (int i = 1; i + 1 < argc; i += 2) {
         std::string a = argv[i], v = argv[i + 1];
@@ -35,6 +37,7 @@ int main(int argc, char** argv) {
         else if (a == "--threads") threads = std::atoi(v.c_str());
         else if (a == "--data") dir = v;
         else if (a == "--die-after") die_after = std::atoi(v.c_str());
+        else if (a == "--mem-gb") mem_gb = std::atof(v.c_str());
         else { std::fprintf(stderr, "unknown option %s\n", a.c_str()); return 1; }
     }
     if (name.empty()) name = "worker-" + std::to_string(GetCurrentProcessId());
@@ -48,9 +51,14 @@ int main(int argc, char** argv) {
             std::lock_guard<std::mutex> lk(send_mu);
             return send_msg(s, type, p, n);
         };
+        if (mem_gb <= 0) {                                    // default: 70% of this machine's RAM
+            MEMORYSTATUSEX ms{}; ms.dwLength = sizeof(ms); GlobalMemoryStatusEx(&ms);
+            mem_gb = 0.7 * double(ms.ullTotalPhys) / 1e9;
+        }
         Hello h{}; std::snprintf(h.name, sizeof(h.name), "%s", name.c_str()); h.threads = uint32_t(threads);
+        h.mem_mb = uint32_t(mem_gb * 1000);
         send_locked(MSG_HELLO, &h, sizeof(h));
-        std::printf("[%s] connected to %s:%u with %d threads\n", name.c_str(), master.c_str(), port, threads);
+        std::printf("[%s] connected to %s:%u with %d threads, memory limit %.1f GB\n", name.c_str(), master.c_str(), port, threads, mem_gb);
 
         std::atomic<bool> running{true};
         std::thread heartbeat([&] {

@@ -1,0 +1,25 @@
+[master] mode route, flood 2022-08-27: 20000 points, 22 depots -> 22 regions (largest 1691 points), 1512 points reached by no depot; setup 0.77 s; waiting for 2 workers on port 5555
+[master] worker laptop joined (4 threads)
+[master] worker desktop joined (12 threads)
+[master] 2 workers ready: starting
+[master] region  9 ( 1691 points) -> laptop
+[master] region 14 ( 1341 points) -> desktop
+[master] region 14 done by desktop    rows    7.7 s + routing   0.1 s:  1341 served,   0 cut,   10 full trips +  168 routes   (1/22)
+[master] region  2 ( 1195 points) -> desktop
+[master] region  2 done by desktop    rows    6.4 s + routing   0.1 s:  1195 served,   0 cut,    5 full trips +  130 routes   (2/22)
+[master] region 19 ( 1187 points) -> desktop
+[master] region 19 done by desktop    rows    6.4 s + routing   0.1 s:  1187 served,   0 cut,   15 full trips +  176 routes   (3/22)
+[master] region 11 ( 1163 points) -> desktop
+[master] region 11 done by desktop    rows    6.2 s + routing   0.1 s:  1163 served,   0 cut,    3 full trips +  119 routes   (4/22)
+[master] region 10 ( 1145 points) -> desktop
+[master] region 10 done by desktop    rows    6.1 s + routing   0.1 s:  1145 served,   0 cut,    4 full trips +  108 routes   (5/22)
+[master] region 13 ( 1116 points) -> desktop
+[master] region 13 done by desktop    rows    6.5 s + routing   0.1 s:  1115 served,   1 cut,   11 full trips +  165 routes   (6/22)
+[master] region 16 ( 1052 points) -> desktop
+[master] region 16 done by desktop    rows    5.5 s + routing   0.1 s:  1021 served,  31 cut,   46 full trips +  208 routes   (7/22)
+[master] region 20 ( 1014 points) -> desktop
+[master] region 20 done by desktop    rows    5.5 s + routing   0.1 s:  1014 served,   0 cut,   42 full trips +  196 routes   (8/22)
+[master] region  1 (  876 points) -> desktop
+[master] WORKER desktop DEAD (connection closed): 1 tasks back to PENDING (1 in progress, 0 finished but lost)
+[master] region  9 done by laptop     rows   62.5 s + routing   0.6 s:  1691 served,   0 cut,   17 full trips +  229 routes   (9/22)
+[master] region  1 (  876 points) -> laptop

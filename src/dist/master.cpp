@@ -54,7 +54,7 @@ struct Task {                     // a row block (table mode) or a service regio
 struct Worker {
     SOCKET sock = INVALID_SOCKET;
     std::string name;
-    uint32_t threads = 0;
+    uint32_t threads = 0, mem_mb = 0;
     bool alive = true, ready = false;
     double last_seen = 0, compute_s = 0;
     std::set<uint32_t> in_flight, done;
@@ -130,7 +130,7 @@ int main(int argc, char** argv) {
         SOCKET listener = listen_on(port);
         std::vector<Worker> workers;
         std::vector<RegionResult> results(route ? tasks.size() : 0);
-        bool started = false;
+        bool started = false, stall_warned = false;
         double t_start = 0;
         uint32_t done_count = 0, reassigned = 0, duplicates = 0;
 
@@ -142,10 +142,23 @@ int main(int argc, char** argv) {
             w.put(prm.lns_iters); w.put(prm.destroy); w.put_vec(t.cand);
             send_msg(wk.sock, MSG_ASSIGN_REGION, w.buf.data(), uint32_t(w.buf.size()));
         };
+        // Bytes of table rows a task leaves in the worker's memory (rows x K points x 4 bytes).
+        auto task_bytes = [&](uint32_t ti) { return double(tasks[ti].size()) * K * 4; };
+        auto held_bytes = [&](const Worker& wk) {
+            double b = 0;
+            for (uint32_t ti : wk.done) b += task_bytes(ti);
+            for (uint32_t ti : wk.in_flight) b += task_bytes(ti);
+            return b;
+        };
         auto assign_work = [&](int w) {
             Worker& wk = workers[w];
             while (wk.alive && wk.ready && wk.in_flight.size() < PREFETCH && !pending.empty()) {
-                uint32_t ti = pending.front(); pending.pop_front();
+                // first task (in priority order) that still fits in this worker's memory limit
+                auto it = pending.begin();
+                double free_b = double(wk.mem_mb) * 1e6 - held_bytes(wk);
+                while (it != pending.end() && task_bytes(*it) > free_b) ++it;
+                if (it == pending.end()) break;               // nothing fits: leave the rest to other workers
+                uint32_t ti = *it; pending.erase(it);
                 tasks[ti].state = State::ASSIGNED; tasks[ti].owner = w;
                 wk.in_flight.insert(ti);
                 send_task(wk, ti);
@@ -188,10 +201,10 @@ int main(int argc, char** argv) {
                 wk.last_seen = t;
                 if (m.type == MSG_HELLO) {
                     Hello h = m.as<Hello>();
-                    wk.name = h.name; wk.threads = h.threads; wk.ready = true;
+                    wk.name = h.name; wk.threads = h.threads; wk.mem_mb = h.mem_mb; wk.ready = true;
                     Config c{}; std::snprintf(c.flood, sizeof(c.flood), "%s", flood.c_str()); c.points = K;
                     send_struct(wk.sock, MSG_CONFIG, c);
-                    logf("[master] worker %s joined (%u threads)\n", wk.name.c_str(), wk.threads);
+                    logf("[master] worker %s joined (%u threads, memory limit %.1f GB)\n", wk.name.c_str(), wk.threads, wk.mem_mb / 1000.0);
                     if (started) assign_work(w);
                 } else if (m.type == MSG_DONE || m.type == MSG_REGION_DONE) {
                     uint32_t ti; double secs; RegionResult rr;
@@ -226,6 +239,15 @@ int main(int argc, char** argv) {
             }
             for (int w = 0; w < int(workers.size()); ++w)
                 if (workers[w].alive && t - workers[w].last_seen > timeout) declare_dead(w, "no heartbeat");
+            if (started && !pending.empty() && !stall_warned) {   // idle workers but nothing fits anywhere
+                bool busy = false;
+                for (auto& wk : workers) busy |= wk.alive && !wk.in_flight.empty();
+                if (!busy) {
+                    stall_warned = true;
+                    logf("[master] WARNING: %zu regions do not fit in any live worker's memory limit; "
+                         "add a worker or use fewer points\n", pending.size());
+                }
+            }
             uint32_t ready = 0;
             for (auto& wk : workers) ready += wk.alive && wk.ready;
             if (!started && ready >= want_workers) {

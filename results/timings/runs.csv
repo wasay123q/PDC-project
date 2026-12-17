@@ -1,3 +1,6 @@
 timestamp,tag,mode,flood,points,workers,total_threads,wall_s,setup_s,reassigned,result,expected,match,worker_detail
 2026-12-17_192219,localhost-route-test,route,2022-08-27,3000,w1+w2,4,99.163,0.954,0,c46ab854347b5d67,c46ab854347b5d67,MATCH,w1:2:1379:97.2 w2:2:1383:97.5
 2026-12-17_192412,localhost-route-crash,route,2022-08-27,3000,w2-crashes+w1,4,134.856,1.044,1,c46ab854347b5d67,c46ab854347b5d67,MATCH,w2-crashes:2:442:30.5 w1:2:2320:132.7
+2026-12-17_201140,home-2node,route,2022-08-27,20000,laptop+desktop,16,102.269,0.778,0,242d95c968103fbc,242d95c968103fbc,MATCH,laptop:4:3023:101.8 desktop:12:15443:85.7
+2026-12-17_203225,home-2node-crash,route,2022-08-27,20000,laptop+desktop,16,100.112,0.753,1,242d95c968103fbc,242d95c968103fbc,MATCH,laptop:4:1691:56.0 desktop:12:16775:93.0
+2026-12-17_203740,localhost-memlimit-test,route,2022-08-27,3000,small+big,4,129.016,0.771,0,c46ab854347b5d67,c46ab854347b5d67,MATCH,small:2:487:32.8 big:2:2275:127.1

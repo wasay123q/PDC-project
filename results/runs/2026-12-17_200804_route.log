@@ -1,0 +1,10 @@
+[master] mode route, flood 2022-08-27: 20000 points, 22 depots -> 22 regions (largest 1691 points), 1512 points reached by no depot; setup 0.79 s; waiting for 2 workers on port 5555
+[master] worker laptop joined (4 threads)
+[master] worker desktop joined (12 threads)
+[master] 2 workers ready: starting
+[master] region  9 ( 1691 points) -> laptop
+[master] region 14 ( 1341 points) -> desktop
+[master] region 14 done by desktop    rows    7.7 s + routing   0.1 s:  1341 served,   0 cut,   10 full trips +  168 routes   (1/22)
+[master] region  2 ( 1195 points) -> desktop
+[master] region  2 done by desktop    rows    6.3 s + routing   0.1 s:  1195 served,   0 cut,    5 full trips +  130 routes   (2/22)
+[master] region 19 ( 1187 points) -> desktop

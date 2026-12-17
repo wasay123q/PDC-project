@@ -21,7 +21,7 @@ enum MsgType : uint8_t {
 };
 
 #pragma pack(push, 1)
-struct Hello  { char name[32]; uint32_t threads; };
+struct Hello  { char name[32]; uint32_t threads; uint32_t mem_mb; };  // mem_mb: memory this worker may use for table rows
 struct Config { char flood[16]; uint32_t points; };
 struct Assign { uint32_t block, row_begin, row_end; };
 struct Done   { uint32_t block, rows; uint64_t checksum, unreachable, settled; double seconds; };
