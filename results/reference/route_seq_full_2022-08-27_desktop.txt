@@ -1,0 +1,10 @@
+Sequential reference (route_seq, round-trip service regions), full instance: all 60,333 points, flood 2022-08-27
+Machine: desktop (AMD Ryzen 5 3600, 12 threads), 17 Dec 2026
+Command: route_seq.exe --flood 2022-08-27 --points 0 --threads 12 --out .
+Region by region; each region's rows are discarded after routing (full table never held at once).
+Output (last lines, as copied):
+TOTAL: 55534 points served (44.95 M people), 6445905 packs, 4885 full trips + 8378 routes, 18776 truck-hours
+cut off: 4777 points, 2293429 people
+time: rows 307.5 s, routing 10.5 s, total 319.9 s
+table checksum (region rows) abc8cdfc80846741
+plan fingerprint 5d9a774b47770a6b
