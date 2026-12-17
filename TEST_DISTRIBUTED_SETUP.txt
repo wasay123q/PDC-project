@@ -32,7 +32,7 @@ PART 1 - PREPARE (on the MAIN LAPTOP, once, and again after code changes)
 1.1  Open a terminal in the project folder:   E:\PDC project
 
 1.2  Build the programs:
-         .uild.bat
+         .\build.bat
      Expected: "Building ..." lines, then "BUILD OK" and the list
          master.exe  route_seq.exe  table_omp.exe  table_seq.exe  worker.exe
      (Only needed after the C++ code changes. If build\ already has these
