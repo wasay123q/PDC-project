@@ -4,9 +4,12 @@ rem Run from PowerShell or cmd in the project folder:   .\make_deploy.bat
 setlocal
 cd /d "%~dp0"
 if not exist build\worker.exe (echo ERROR: build\worker.exe missing - run .\build.bat first & exit /b 1)
+if not exist build\table_omp.exe (echo ERROR: build\table_omp.exe missing - run .\build.bat first & exit /b 1)
 if exist deploy\worker_pack rmdir /s /q deploy\worker_pack
 mkdir deploy\worker_pack\data_flood\prepared
 copy /y build\worker.exe deploy\worker_pack\ >nul
+copy /y build\table_omp.exe deploy\worker_pack\ >nul
+copy /y scripts\run_experiments.ps1 deploy\worker_pack\ >nul
 copy /y data_flood\prepared\graph_20*.bin deploy\worker_pack\data_flood\prepared\ >nul
 copy /y data_flood\prepared\points_20*.bin deploy\worker_pack\data_flood\prepared\ >nul
 (
