@@ -222,6 +222,50 @@ PART 6 - DEMO-DAY CHECKLIST
 [ ] Browsers and heavy apps closed (full-size runs need ~11-12 GB RAM)
 [ ] Commands ready in a text file to copy-paste
 [ ] One full rehearsal done, including the failure test
+[ ] Dashboard opens (run_dashboard.bat) and the what-if buttons work
+
+
+---------------------------------------------------------------------
+PART 7 - RE-PLAN + DASHBOARD (the full demo)
+---------------------------------------------------------------------
+Idea: after the first plan the workers KEEP their travel-time rows in
+RAM. Closing a depot or changing the truck capacity is then re-planned
+in about a second instead of minutes, with no shortest-path search.
+
+On the MAIN LAPTOP, one PowerShell window per line, project folder:
+
+7.1  .\build\master.exe --mode route --points 0 --workers 2 --serve 1 --expect 5d9a774b47770a6b
+7.2  .\build\worker.exe --master 127.0.0.1 --name laptop
+7.3  .\run_dashboard.bat          (opens http://localhost:8000 in the browser)
+
+On the OTHER MACHINE (in the worker_pack folder):
+
+7.4  .\run_worker.bat LAPTOP_IP desktop
+
+Wait for "SERVING" in the master window (about 5 min for the full
+size). Then, in the master window OR with the dashboard buttons:
+
+     close 16          depot 16 out of service -> its villages move
+     capacity 300      smaller trucks
+     open 16           depot back
+     reset             original plan (fingerprint 5d9a774b47770a6b again)
+     quit              stop everything
+
+Every re-plan prints its fingerprint and the exact route_seq command
+that recomputes the same plan from scratch, e.g.
+     .\build\route_seq.exe --flood 2022-08-27 --points 0 --threads 12 --close 16
+Both fingerprints must be equal.
+
+Failure during serving: close the worker window on one machine. The
+master rebuilds the lost rows on the other worker ("row checksum
+matches"), then the next re-plan still gives the same fingerprint.
+
+Quick small test on one machine (2 minutes, no second machine):
+     .\build\master.exe --mode route --points 3000 --workers 2 --serve 1 --expect e776c61d1d31bdf8
+     .\build\worker.exe --master 127.0.0.1 --name wA --threads 2
+     .\build\worker.exe --master 127.0.0.1 --name wB --threads 2
+   close 16                  -> fingerprint d064911ffe743fae
+   close 9  then capacity 300 -> fingerprint 50cb52dc10dec606
 
 =====================================================================
 END

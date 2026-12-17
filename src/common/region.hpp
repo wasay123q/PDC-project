@@ -6,6 +6,9 @@
 #include <omp.h>
 #include <chrono>
 #include <cstdint>
+#include <cstdlib>
+#include <stdexcept>
+#include <string>
 #include <vector>
 #include "data.hpp"
 #include "dijkstra.hpp"
@@ -56,12 +59,15 @@ inline void depot_rows_both(const Graph& g, const Points& P, const Targets& T,
 // Service region of every point: the depot with the shortest ROUND TRIP (depot -> point -> depot),
 // among depots that can both reach the point and be reached from it. -1 = no such depot (cut off).
 // (A depot whose incoming roads are flooded can send trucks out but never get them back.)
+// closed (optional): closed[d] != 0 means depot d is out of service and serves nobody.
 inline std::vector<int> assign_regions(const Points& P, const std::vector<uint32_t>& out,
-                                       const std::vector<uint32_t>& back) {
+                                       const std::vector<uint32_t>& back,
+                                       const std::vector<uint8_t>* closed = nullptr) {
     std::vector<int> region(P.N, -1);
     for (uint32_t j = 0; j < P.N; ++j) {
         uint64_t best = UINT64_MAX;
         for (uint32_t d = 0; d < P.D; ++d) {
+            if (closed && (*closed)[d]) continue;
             uint32_t a = out[size_t(d) * P.N + j], b = back[size_t(d) * P.N + j];
             if (a == INF || b == INF) continue;
             if (uint64_t(a) + b < best) { best = uint64_t(a) + b; region[j] = int(d); }
@@ -86,27 +92,22 @@ struct RegionResult {
     double rows_s = 0, solve_s = 0;
 };
 
-// keep_rows (optional) receives the region's full table rows (|cand| x N): the worker keeps them in memory.
-inline RegionResult process_region(const Graph& g, const Points& P, const Targets& T, uint32_t d,
-                                   const std::vector<uint32_t>& depot_row, const std::vector<uint32_t>& cand,
-                                   const RouteParams& prm, std::vector<uint32_t>* keep_rows = nullptr) {
+// Routes for region d from travel times already computed. at(k, j) = time from cand[k] to point j;
+// it is only asked for j = d and j in cand. Used both right after computing the rows and for
+// re-planning from rows a worker kept in memory, so both give exactly the same plan.
+template <class At>
+inline RegionResult plan_region(const Points& P, uint32_t d, const std::vector<uint32_t>& depot_row,
+                                const std::vector<uint32_t>& cand, const RouteParams& prm, At at) {
     RegionResult res; res.region = d;
-    double t0 = clock_s();
-    std::vector<uint32_t> rows;
-    rows_from(g, P, T, cand, rows);
-    for (size_t k = 0; k < cand.size(); ++k) res.rows_checksum += row_hash(cand[k], rows.data() + k * P.N, P.N);
-    res.rows_s = clock_s() - t0;
-
     std::vector<uint32_t> pts, src;
     for (size_t k = 0; k < cand.size(); ++k) {
-        if (rows[k * P.N + d] == INF) res.cut.push_back(cand[k]);
+        if (at(k, d) == INF) res.cut.push_back(cand[k]);
         else { pts.push_back(cand[k]); src.push_back(uint32_t(k)); }
     }
     LocalMatrix M; M.n = uint32_t(pts.size()) + 1; M.d.assign(size_t(M.n) * M.n, 0);
-    for (uint32_t a = 0; a < M.n; ++a) {
-        const uint32_t* row = a == 0 ? depot_row.data() : rows.data() + size_t(src[a - 1]) * P.N;
-        for (uint32_t b = 0; b < M.n; ++b) M.d[size_t(a) * M.n + b] = row[b == 0 ? d : pts[b - 1]];
-    }
+    for (uint32_t b = 1; b < M.n; ++b) M.d[b] = depot_row[pts[b - 1]];
+    for (uint32_t a = 1; a < M.n; ++a)
+        for (uint32_t b = 0; b < M.n; ++b) M.d[size_t(a) * M.n + b] = at(src[a - 1], b == 0 ? d : pts[b - 1]);
     double t1 = clock_s();
     res.plan = solve_region(d, d, pts, M, P, prm);
     for (auto& r : res.plan.routes) {
@@ -115,6 +116,26 @@ inline RegionResult process_region(const Graph& g, const Points& P, const Target
         res.arrival.push_back(arr);
     }
     res.solve_s = clock_s() - t1;
+    return res;
+}
+
+// keep_rows (optional) receives the region's full table rows (|cand| x N): the worker keeps them in memory.
+// rows_only: compute (and keep) the rows but skip the routing (used to rebuild a lost worker's rows).
+inline RegionResult process_region(const Graph& g, const Points& P, const Targets& T, uint32_t d,
+                                   const std::vector<uint32_t>& depot_row, const std::vector<uint32_t>& cand,
+                                   const RouteParams& prm, std::vector<uint32_t>* keep_rows = nullptr,
+                                   bool rows_only = false) {
+    double t0 = clock_s();
+    std::vector<uint32_t> rows;
+    rows_from(g, P, T, cand, rows);
+    uint64_t checksum = 0;
+    for (size_t k = 0; k < cand.size(); ++k) checksum += row_hash(cand[k], rows.data() + k * P.N, P.N);
+    double rows_s = clock_s() - t0;
+    RegionResult res;
+    if (rows_only) res.region = d;
+    else res = plan_region(P, d, depot_row, cand, prm,
+                           [&](size_t k, uint32_t j) { return rows[k * P.N + j]; });
+    res.rows_checksum = checksum; res.rows_s = rows_s;
     if (keep_rows) keep_rows->swap(rows);
     return res;
 }
@@ -140,4 +161,16 @@ inline RegionResult decode_result(const std::vector<uint8_t>& b) {
     uint32_t nr = rd.get<uint32_t>();
     for (uint32_t i = 0; i < nr; ++i) { r.plan.routes.push_back(rd.get_vec()); r.arrival.push_back(rd.get_vec()); }
     return r;
+}
+
+// "3,7" -> closed[3] = closed[7] = 1 (depots out of service).
+inline std::vector<uint8_t> parse_depots(const std::string& list, uint32_t D) {
+    std::vector<uint8_t> closed(D, 0);
+    for (size_t i = 0; i < list.size();) {
+        size_t c = list.find(',', i); if (c == std::string::npos) c = list.size();
+        uint32_t d = std::strtoul(list.substr(i, c - i).c_str(), nullptr, 10);
+        if (d >= D) throw std::runtime_error("no depot " + std::to_string(d));
+        closed[d] = 1; i = c + 1;
+    }
+    return closed;
 }

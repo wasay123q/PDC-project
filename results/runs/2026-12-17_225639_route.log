@@ -1,0 +1,134 @@
+[master] mode route, flood 2022-08-27: 3000 points, 22 depots -> 22 regions (largest 266 points), 221 points reached by no depot; setup 1.91 s; waiting for 3 workers on port 5555
+[master] worker wA joined (1 threads, memory limit 11.9 GB)
+[master] worker wB joined (1 threads, memory limit 11.9 GB)
+[master] worker wC joined (2 threads, memory limit 11.9 GB)
+[master] 3 workers ready: starting
+[master] region  9 (  266 points) -> wA
+[master] region 16 (  231 points) -> wB
+[master] region 14 (  203 points) -> wC
+[master] region 14 done by wC         rows   18.1 s + routing   0.1 s:   203 served,   0 cut,    3 full trips +   27 routes   (1/22)
+[master] region 11 (  193 points) -> wC
+[master] region 11 done by wC         rows   14.0 s + routing   0.1 s:   193 served,   0 cut,    1 full trips +   20 routes   (2/22)
+[master] region  2 (  173 points) -> wC
+[master] region 16 done by wB         rows   36.3 s + routing   0.1 s:   231 served,   0 cut,   16 full trips +   46 routes   (3/22)
+[master] region 19 (  158 points) -> wB
+[master] region  9 done by wA         rows   42.4 s + routing   0.1 s:   266 served,   0 cut,    3 full trips +   38 routes   (4/22)
+[master] region 10 (  156 points) -> wA
+[master] region  2 done by wC         rows   12.8 s + routing   0.1 s:   173 served,   0 cut,    0 full trips +   19 routes   (5/22)
+[master] region 20 (  155 points) -> wC
+[master] region 20 done by wC         rows   11.5 s + routing   0.1 s:   155 served,   0 cut,    4 full trips +   27 routes   (6/22)
+[master] region 13 (  145 points) -> wC
+[master] region 19 done by wB         rows   23.4 s + routing   0.1 s:   158 served,   0 cut,    1 full trips +   25 routes   (7/22)
+[master] region  4 (  139 points) -> wB
+[master] region 10 done by wA         rows   22.7 s + routing   0.1 s:   156 served,   0 cut,    0 full trips +   16 routes   (8/22)
+[master] region  1 (  126 points) -> wA
+[master] region 13 done by wC         rows   11.4 s + routing   0.1 s:   145 served,   0 cut,    0 full trips +   23 routes   (9/22)
+[master] region  3 (  124 points) -> wC
+[master] region  3 done by wC         rows    9.3 s + routing   0.1 s:   124 served,   0 cut,    1 full trips +   14 routes   (10/22)
+[master] region 15 (  116 points) -> wC
+[master] region  4 done by wB         rows   20.7 s + routing   0.1 s:   139 served,   0 cut,    1 full trips +   18 routes   (11/22)
+[master] region 21 (  107 points) -> wB
+[master] region  1 done by wA         rows   18.6 s + routing   0.1 s:   126 served,   0 cut,  175 full trips +   43 routes   (12/22)
+[master] region  0 (   89 points) -> wA
+[master] region 15 done by wC         rows    9.0 s + routing   0.1 s:   116 served,   0 cut,    1 full trips +   19 routes   (13/22)
+[master] region  5 (   86 points) -> wC
+[master] region  5 done by wC         rows    6.4 s + routing   0.0 s:    86 served,   0 cut,    5 full trips +    9 routes   (14/22)
+[master] region 18 (   76 points) -> wC
+[master] region 21 done by wB         rows   16.3 s + routing   0.0 s:   107 served,   0 cut,    0 full trips +   16 routes   (15/22)
+[master] region 17 (   69 points) -> wB
+[master] region  0 done by wA         rows   13.7 s + routing   0.0 s:    89 served,   0 cut,    1 full trips +   14 routes   (16/22)
+[master] region  7 (   59 points) -> wA
+[master] region 18 done by wC         rows    5.8 s + routing   0.0 s:    76 served,   0 cut,    8 full trips +   16 routes   (17/22)
+[master] region  8 (   44 points) -> wC
+[master] region  8 done by wC         rows    3.6 s + routing   0.0 s:    44 served,   0 cut,    7 full trips +   12 routes   (18/22)
+[master] region 12 (   40 points) -> wC
+[master] region 12 done by wC         rows    2.9 s + routing   0.0 s:    40 served,   0 cut,    3 full trips +    6 routes   (19/22)
+[master] region  6 (    2 points) -> wC
+[master] region  7 done by wA         rows    8.5 s + routing   0.0 s:    59 served,   0 cut,    0 full trips +    8 routes   (20/22)
+[master] region  6 done by wC         rows    0.1 s + routing   0.0 s:     2 served,   0 cut,    3 full trips +    2 routes   (21/22)
+[master] region 17 done by wB         rows    9.8 s + routing   0.0 s:    69 served,   0 cut,    1 full trips +   10 routes   (22/22)
+
+[master] PLAN COMPLETE in 107.68 s (+ 1.91 s setup)
+[master] 2757 points served (2.19 M people), 314274 packs, 234 full trips + 428 routes, 1354 truck-hours
+[master] cut off: 221 points, 101300 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) 3c3ebf91da68cbae
+[master] tasks reassigned after failures: 0, late duplicates dropped: 0
+[master]   wA             alive   696 rows (8 MB held), compute 106.1 s, idle/comm 1.5 s
+[master]   wB             alive   704 rows (8 MB held), compute 106.8 s, idle/comm 0.9 s
+[master]   wC             alive  1357 rows (16 MB held), compute 105.5 s, idle/comm 2.2 s
+[master] plan fingerprint e776c61d1d31bdf8  MATCHES sequential baseline
+[master] log saved to results/runs/2026-12-17_225639_route.log
+
+[master] SERVING: the workers keep 33 MB of travel-time rows in memory.
+[master] type a command (close D | open D | capacity Q | iters N | reset | quit) or use the dashboard
+[master] WORKER wC DEAD (connection closed): 12 tasks back to PENDING (0 in progress, 12 finished but rows lost)
+[master] region  2 (  173 points) -> wA  (rebuild lost rows)
+[master] region  3 (  124 points) -> wB  (rebuild lost rows)
+[master] command: close 16,9
+[master] command: capacity 300
+[master] region  3 rows rebuilt by wB         in 13.5 s (row checksum matches)   (11/22)
+[master] region  5 (   86 points) -> wB  (rebuild lost rows)
+[master] region  2 rows rebuilt by wA         in 18.5 s (row checksum matches)   (12/22)
+[master] region  6 (    2 points) -> wA  (rebuild lost rows)
+[master] region  6 rows rebuilt by wA         in 0.2 s (row checksum matches)   (13/22)
+[master] region  8 (   44 points) -> wA  (rebuild lost rows)
+[master] region  5 rows rebuilt by wB         in 9.3 s (row checksum matches)   (14/22)
+[master] region 11 (  193 points) -> wB  (rebuild lost rows)
+[master] region  8 rows rebuilt by wA         in 4.9 s (row checksum matches)   (15/22)
+[master] region 12 (   40 points) -> wA  (rebuild lost rows)
+[master] region 12 rows rebuilt by wA         in 4.5 s (row checksum matches)   (16/22)
+[master] region 13 (  145 points) -> wA  (rebuild lost rows)
+[master] region 11 rows rebuilt by wB         in 20.2 s (row checksum matches)   (17/22)
+[master] region 14 (  203 points) -> wB  (rebuild lost rows)
+[master] region 13 rows rebuilt by wA         in 16.5 s (row checksum matches)   (18/22)
+[master] region 15 (  116 points) -> wA  (rebuild lost rows)
+[master] region 15 rows rebuilt by wA         in 12.8 s (row checksum matches)   (19/22)
+[master] region 18 (   76 points) -> wA  (rebuild lost rows)
+[master] region 14 rows rebuilt by wB         in 23.0 s (row checksum matches)   (20/22)
+[master] region 20 (  155 points) -> wB  (rebuild lost rows)
+[master] region 18 rows rebuilt by wA         in 8.4 s (row checksum matches)   (21/22)
+[master] region 20 rows rebuilt by wB         in 13.1 s (row checksum matches)   (22/22)
+
+[master] RE-PLAN 1: closed depots [9,16], capacity 300, 3000 iterations
+[master]   region  4 takes    30 points of closed region  9 (rows relayed from wA)
+[master]   region  5 takes     2 points of closed region  9 (rows relayed from wA)
+[master]   region  8 takes    92 points of closed region  9 (rows already on the same worker)
+[master]   region 11 takes    11 points of closed region  9 (rows relayed from wA)
+[master]   region 14 takes   131 points of closed region  9 (rows relayed from wA)
+[master]   region 15 takes     3 points of closed region 16 (rows relayed from wB)
+[master]   region 17 takes    18 points of closed region 16 (rows already on the same worker)
+[master]   region 18 takes   178 points of closed region 16 (rows relayed from wB)
+[master]   region 20 takes    32 points of closed region 16 (rows already on the same worker)
+[master]   rows of 30 points (region 9 -> 4, 0.0 MB) received from wA
+[master]   rows of 3 points (region 16 -> 15, 0.0 MB) received from wB
+[master]   rows of 2 points (region 9 -> 5, 0.0 MB) received from wA
+[master]   rows of 178 points (region 16 -> 18, 0.2 MB) received from wB
+[master]   rows of 11 points (region 9 -> 11, 0.0 MB) received from wA
+[master]   rows of 131 points (region 9 -> 14, 0.2 MB) received from wA
+[master]   region  0 re-planned by wA         in 0.03 s:    89 served,    2 full trips +   23 routes
+[master]   region  3 re-planned by wB         in 0.04 s:   124 served,    3 full trips +   22 routes
+[master]   region 17 re-planned by wB         in 0.03 s:    87 served,    3 full trips +   19 routes
+[master]   region  1 re-planned by wA         in 0.05 s:   126 served,  313 full trips +   48 routes
+[master]   region 19 re-planned by wB         in 0.04 s:   158 served,    7 full trips +   35 routes
+[master]   region  2 re-planned by wA         in 0.05 s:   173 served,    2 full trips +   30 routes
+[master]   region  6 re-planned by wA         in 0.00 s:     2 served,    6 full trips +    2 routes
+[master]   region  7 re-planned by wA         in 0.02 s:    59 served,    1 full trips +   12 routes
+[master]   region 20 re-planned by wB         in 0.06 s:   187 served,   13 full trips +   46 routes
+[master]   region 21 re-planned by wB         in 0.06 s:   107 served,    2 full trips +   24 routes
+[master]   region  8 re-planned by wA         in 0.07 s:   136 served,   18 full trips +   34 routes
+[master]   region  4 re-planned by wB         in 0.04 s:   169 served,    2 full trips +   33 routes
+[master]   region 10 re-planned by wA         in 0.05 s:   156 served,    1 full trips +   25 routes
+[master]   region 12 re-planned by wA         in 0.02 s:    40 served,    5 full trips +    9 routes
+[master]   region  5 re-planned by wB         in 0.03 s:    88 served,    8 full trips +   17 routes
+[master]   region 13 re-planned by wA         in 0.05 s:   145 served,    5 full trips +   33 routes
+[master]   region 11 re-planned by wB         in 0.06 s:   204 served,    2 full trips +   36 routes
+[master]   region 15 re-planned by wA         in 0.04 s:   119 served,    3 full trips +   31 routes
+[master]   region 14 re-planned by wB         in 0.10 s:   334 served,   13 full trips +   74 routes
+[master]   region 18 re-planned by wA         in 0.08 s:   254 served,   59 full trips +   70 routes
+
+[master] RE-PLAN 1 COMPLETE in 0.49 s: 20 regions re-solved, 0 reused, 0 shortest-path searches
+[master]   rows moved between workers: 0.4 MB (6 relayed blocks); 3 blocks used in place on their owner
+[master]   2757 points served (2.19 M people), 221 cut off (101300 people), 2122 truck-hours
+[master]   plan fingerprint 50cb52dc10dec606; check with: route_seq --flood 2022-08-27 --points 3000 --capacity 300 --iters 3000 --close 9,16
+[master] command: quit
+[master] stopped

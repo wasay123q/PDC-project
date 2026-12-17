@@ -22,12 +22,22 @@ In the 2022 monsoon floods about one third of Pakistan was under water, and 13,0
 | Final deadline | **Sunday 20 Dec 2026, 11:59 pm** — everything complete. Evaluations Mon 21 – Wed 23 Dec |
 | Deliverable | **One final report** (no separate Part 2 / Part 3 reports), code, live demo, individual viva |
 | Revised Part 1 design report | **Done** — `Part1_Flood/CCP_Part1_Design_Report_Flood_Routing.pdf` (8 pages) |
-| OpenStreetMap road data for Pakistan | **Downloaded and profiled** (`data_flood/osm/`, not in Git — see §6) |
-| 2022 flood-extent data | **Not downloaded yet** |
-| WorldPop population data | **Not downloaded yet** |
-| Part 2 code (pipeline, baseline, OpenMP) | **Not started** |
-| Part 3 code (distributed, fault tolerance, experiments) | **Not started** |
-| Viva preparation guide for this project | Not written |
+| Data (OSM roads, UNOSAT flood extents, Kontur population, district boundaries) | **Done** (not in Git — see §6 and `SETUP_ON_NEW_PC.txt`) |
+| Pipeline, sequential baseline, OpenMP (`table_seq`, `table_omp`, `route_seq`) | **Done, verified** (C++ rows = SciPy; contraction exact) |
+| Distributed master/worker (table + route mode, heartbeats, recompute-on-failure, memory-aware) | **Done, verified on laptop + desktop**; full 60,333-village plan matches the sequential reference |
+| OpenMP experiments (threads, scheduling, false sharing) | **Done** on both machines → `results/analysis/` (`scripts/analyse_experiments.py`) |
+| Re-plan from rows kept in memory (`master --serve 1`) | **Done, verified**: every re-plan matches `route_seq --close ... --capacity ...`, also after a worker crash |
+| Web dashboard (`dashboard/`, `run_dashboard.bat`) | **Done** (live workers, timeline, map, what-if buttons) |
+| Final report, viva guide | Not written |
+
+**Demo in short** (master laptop, project folder; details in `TEST_DISTRIBUTED_SETUP.txt` part 7):
+```
+build\master.exe --mode route --points 0 --workers 2 --serve 1 --expect 5d9a774b47770a6b
+build\worker.exe --master 127.0.0.1 --name laptop          (on the master laptop)
+run_worker.bat <MASTER_IP> desktop                         (on the other machine, in worker_pack)
+.\run_dashboard.bat                                        (opens http://localhost:8000)
+```
+Then type `close 16`, `capacity 300`, `reset` in the master console or use the dashboard buttons.
 
 Decisions made after approval (16 Dec 2026):
 1. **Two physical machines only.** The third member's laptop has too little RAM (4–6 GB) to be a useful node; we will explain this to the professor. The system is designed for **2 laptops × 2 worker processes = 4 workers**. Note: the brief asks for ≥ 3 nodes, so this may cost some marks.

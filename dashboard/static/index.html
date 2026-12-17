@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood Relief Control</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/leaflet.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>Flood-relief routing, Sindh</h1>
+    <span class="sub" id="sub">distributed planner &middot; waiting for the master</span>
+  </div>
+  <div class="top-right">
+    <span class="pill" id="phase"><span class="ico" aria-hidden="true">&#9679;</span><span class="lbl">offline</span></span>
+    <button class="ghost" id="theme" title="Switch light / dark">Theme</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="map-wrap">
+    <div id="map"></div>
+    <div class="legend" id="legend">
+      <div><i class="sw line flood"></i>Flooded road (closed)</div>
+      <div><i class="sw dot served"></i>Village served</div>
+      <div><i class="sw dot moved"></i>Moved to another depot (re-plan)</div>
+      <div><i class="sw ring cut"></i>Cut off: no truck can reach and return</div>
+      <div><i class="sw depot"></i>Depot &nbsp; <i class="sw depot closed"></i>Closed depot</div>
+      <div><i class="sw line sel"></i>Routes of the selected depot (stop order)</div>
+      <label class="chk"><input type="checkbox" id="showFlood" checked> flooded roads</label>
+      <label class="chk"><input type="checkbox" id="showPts" checked> villages</label>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="map-msg" id="mapmsg" hidden></div>
+  </section>
+
+  <aside class="side">
+    <div class="kpis">
+      <div class="kpi"><div class="k-lbl">People served</div><div class="k-val" id="k-served">&ndash;</div><div class="k-sub" id="k-served-sub"></div></div>
+      <div class="kpi"><div class="k-lbl">People cut off</div><div class="k-val" id="k-cut">&ndash;</div><div class="k-sub" id="k-cut-sub"></div></div>
+      <div class="kpi"><div class="k-lbl">Truck-hours</div><div class="k-val" id="k-hours">&ndash;</div><div class="k-sub" id="k-hours-sub"></div></div>
+      <div class="kpi"><div class="k-lbl">Family packs</div><div class="k-val" id="k-packs">&ndash;</div><div class="k-sub" id="k-packs-sub"></div></div>
+    </div>
+
+    <section class="card">
+      <h2>What if? <span class="hint">re-plan from rows the workers already hold</span></h2>
+      <div class="row">
+        <select id="depotSel" aria-label="Depot"></select>
+        <button id="btnClose">Close depot</button>
+        <button id="btnOpen" class="ghost">Reopen</button>
+      </div>
+      <div class="row">
+        <label for="capIn">Truck capacity</label>
+        <input id="capIn" type="number" min="10" step="10" value="500"> <span class="unit">packs</span>
+        <button id="btnCap">Apply</button>
+        <button id="btnReset" class="ghost">Reset all</button>
+      </div>
+      <div class="scenario" id="scenario"></div>
+      <div class="replan" id="replan"></div>
+    </section>
+
+    <section class="card">
+      <h2>Workers <span class="hint" id="workersHint"></span></h2>
+      <div id="workers" class="workers"></div>
+    </section>
+
+    <section class="card">
+      <h2>Who computed what <span class="hint">service regions per machine over time</span></h2>
+      <div id="gantt" class="gantt"></div>
+    </section>
+
+    <section class="card">
+      <h2>Depots and their regions</h2>
+      <div class="table-wrap"><table id="regions"><thead><tr>
+        <th>#</th><th>District</th><th class="n">Villages</th><th>Worker</th><th>Plan</th><th class="n">Routes</th><th class="n">Truck-h</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Master log</h2>
+      <pre id="log" class="log"></pre>
+    </section>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -6,3 +6,5 @@ timestamp,tag,mode,flood,points,workers,total_threads,wall_s,setup_s,reassigned,
 2026-12-17_203740,localhost-memlimit-test,route,2022-08-27,3000,small+big,4,129.016,0.771,0,c46ab854347b5d67,c46ab854347b5d67,MATCH,small:2:487:32.8 big:2:2275:127.1
 2026-12-17_204912,home-2node-full,route,2022-08-27,60333,laptop+desktop,16,298.843,0.779,0,c166107f44326a6c,,,laptop:4:8965:298.2 desktop:12:46709:268.3
 2026-12-17_211139,home-2node-full,route,2022-08-27,60333,laptop+desktop,16,306.511,1.843,0,5d9a774b47770a6b,5d9a774b47770a6b,MATCH,laptop:4:9056:305.8 desktop:12:46478:267.9
+2026-12-17_225208,replan-local,route,2022-08-27,3000,wB+wA,4,112.311,1.192,0,e776c61d1d31bdf8,e776c61d1d31bdf8,MATCH,wB:2:1399:110.7 wA:2:1358:108.7
+2026-12-17_225639,replan-crash,route,2022-08-27,3000,wA+wB+wC,4,107.680,1.907,0,e776c61d1d31bdf8,e776c61d1d31bdf8,MATCH,wA:1:696:106.1 wB:1:704:106.8 wC:2:1357:105.5

@@ -1,7 +1,10 @@
 // Sequential baseline for Stages 1+2: relief routing for every depot's service region.
 //
 // Usage: route_seq [--flood DATE] [--points K] [--threads T] [--capacity Q] [--iters N] [--out DIR]
-//   Region of a point = the depot that reaches it fastest on the flooded roads.
+//                  [--close D1,D2,...]
+//   Region of a point = the open depot with the shortest round trip on the flooded roads.
+//   --close  depots out of service (their points move to other depots). This is the from-scratch
+//            reference for the distributed re-plan (master --serve), which must give the same plan.
 //   Points no depot can reach (or that cannot return to their depot) are reported as cut off.
 // Writes DIR/plan_<DATE>.csv (one line per stop) and DIR/cutoff_<DATE>.csv.
 // With --threads 1 this is the purely sequential baseline; more threads only speed up the
@@ -19,6 +22,7 @@ int main(int argc, char** argv) {
     std::string dir = "data_flood/prepared", flood = "2022-08-27", outdir = "results";
     uint32_t K = 0;
     int threads = 1;
+    std::string close_list;
     RouteParams prm;
     for (int i = 1; i + 1 < argc; i += 2) {
         std::string a = argv[i], v = argv[i + 1];
@@ -29,6 +33,7 @@ int main(int argc, char** argv) {
         else if (a == "--iters") prm.lns_iters = std::strtoul(v.c_str(), nullptr, 10);
         else if (a == "--out") outdir = v;
         else if (a == "--data") dir = v;
+        else if (a == "--close") close_list = v;
         else { std::fprintf(stderr, "unknown option %s\n", a.c_str()); return 1; }
     }
     omp_set_num_threads(threads);
@@ -39,19 +44,22 @@ int main(int argc, char** argv) {
         Targets T(g, P);
         std::vector<uint32_t> drow, dback;
         depot_rows_both(g, P, T, drow, dback);
-        std::vector<int> region = assign_regions(P, drow, dback);
+        std::vector<uint8_t> closed = parse_depots(close_list, P.D);
+        std::vector<int> region = assign_regions(P, drow, dback, &closed);
         std::vector<uint32_t> no_depot;
         for (uint32_t j = 0; j < P.N; ++j) if (region[j] < 0) no_depot.push_back(j);
-        std::printf("flood %s: %u points, %u depots, %d threads, capacity %u, LNS %u iterations\n",
-                    flood.c_str(), P.N, P.D, threads, prm.capacity, prm.lns_iters);
+        std::printf("flood %s: %u points, %u depots, %d threads, capacity %u, LNS %u iterations%s%s\n",
+                    flood.c_str(), P.N, P.D, threads, prm.capacity, prm.lns_iters,
+                    close_list.empty() ? "" : ", closed depots ", close_list.c_str());
 
-        std::vector<RegionResult> results(P.D);
+        std::vector<RegionResult> results;                // open depots only
         double t_rows = 0, t_solve = 0;
         uint64_t table_sum = 0;
         for (uint32_t d = 0; d < P.D; ++d) {
+            if (closed[d]) continue;
             std::vector<uint32_t> dr(drow.begin() + size_t(d) * P.N, drow.begin() + size_t(d + 1) * P.N);
-            results[d] = process_region(g, P, T, d, dr, region_points(P, region, d), prm);
-            const RegionResult& r = results[d];
+            results.push_back(process_region(g, P, T, d, dr, region_points(P, region, d), prm));
+            const RegionResult& r = results.back();
             t_rows += r.rows_s; t_solve += r.solve_s; table_sum += r.rows_checksum;
             uint32_t ft = 0; for (uint32_t x : r.plan.full_trips) ft += x;
             std::printf("  region %2u: %5zu points, %8llu packs, %5u full trips + %4zu routes, "

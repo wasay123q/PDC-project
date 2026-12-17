@@ -64,3 +64,7 @@ deploy/
 results/plan_*.csv
 results/cutoff_*.csv
 results/logs/
+results/live/
+
+# ---- Dashboard map layers (rebuild: python dashboard/build_layers.py) ----
+dashboard/data/

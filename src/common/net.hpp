@@ -18,6 +18,11 @@ enum MsgType : uint8_t {
     MSG_SHUTDOWN = 6,   // master -> worker: no payload
     MSG_ASSIGN_REGION = 7,  // master -> worker: region task (see master.cpp send_task)
     MSG_REGION_DONE = 8,    // worker -> master: encoded RegionResult (region.hpp)
+    // Re-planning from the rows workers already hold (master --serve):
+    MSG_EXTRACT = 9,        // master -> owner of region X: send these kept rows, only these columns
+    MSG_ROWS = 10,          // worker -> master: the extracted rows (relayed to the target region's owner)
+    MSG_SOLVE = 11,         // master -> owner of region Y: re-plan Y (new point list, rows for moved points)
+    MSG_SOLVE_DONE = 12,    // worker -> master: round id + encoded RegionResult
 };
 
 #pragma pack(push, 1)
@@ -62,12 +67,11 @@ inline bool recv_all(SOCKET s, void* data, size_t n) {
 }
 
 inline bool send_msg(SOCKET s, uint8_t type, const void* payload = nullptr, uint32_t n = 0) {
-    std::vector<uint8_t> buf(5 + n);
+    uint8_t head[5];
     uint32_t len = 1 + n;
-    std::memcpy(buf.data(), &len, 4);
-    buf[4] = type;
-    if (n) std::memcpy(buf.data() + 5, payload, n);
-    return send_all(s, buf.data(), buf.size());
+    std::memcpy(head, &len, 4);
+    head[4] = type;
+    return send_all(s, head, 5) && (n == 0 || send_all(s, payload, n));
 }
 
 template <class T> inline bool send_struct(SOCKET s, uint8_t type, const T& v) {
@@ -76,7 +80,7 @@ template <class T> inline bool send_struct(SOCKET s, uint8_t type, const T& v) {
 
 inline bool recv_msg(SOCKET s, Message& m) {
     uint32_t len = 0;
-    if (!recv_all(s, &len, 4) || len == 0 || len > (64u << 20)) return false;
+    if (!recv_all(s, &len, 4) || len == 0 || len > (1u << 30)) return false;
     if (!recv_all(s, &m.type, 1)) return false;
     m.payload.resize(len - 1);
     return len == 1 || recv_all(s, m.payload.data(), len - 1);
