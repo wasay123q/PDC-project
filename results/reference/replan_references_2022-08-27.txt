@@ -1,0 +1,10 @@
+From-scratch references for the distributed re-plan (route_seq, desktop Ryzen 5 3600, 12 threads, 18 Dec 2026)
+Flood 2022-08-27. The master's re-plan fingerprint must equal these.
+
+route_seq --points 0     (base)                      -> 5d9a774b47770a6b   (table abc8cdfc80846741)
+route_seq --points 0     --close 16                  -> 7c3627f3387fac39   rows 308.7 s, routing 10.5 s, total 320.9 s
+route_seq --points 0     --capacity 300              -> 16673fae8ad73ea6
+route_seq --points 20000 --close 16                  -> 57ea845e9c248fc1   rows 101.0 s, routing 1.7 s, total 103.2 s (table e6b9c70fc8daf2f0)
+route_seq --points 3000  (base)                      -> e776c61d1d31bdf8
+route_seq --points 3000  --close 16                  -> d064911ffe743fae
+route_seq --points 3000  --close 9,16 --capacity 300 -> 50cb52dc10dec606
