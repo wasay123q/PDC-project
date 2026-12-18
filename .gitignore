@@ -68,3 +68,4 @@ results/live/
 
 # ---- Dashboard map layers (rebuild: python dashboard/build_layers.py) ----
 dashboard/data/
+scripts/node_check_*.txt
