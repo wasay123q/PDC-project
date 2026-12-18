@@ -194,10 +194,16 @@ PART 5 - TROUBLESHOOTING
    The pack does not contain that flood date. Remake the pack (1.3)
    and copy it again, or use a date that is in the pack.
 
-Master prints "WORKER ... DEAD (no heartbeat)" although nothing crashed
-   The network dropped for more than 3 seconds (weak Wi-Fi). Move the
-   machines closer to the router / hotspot. Use --timeout 6 on the
-   master to be more tolerant.
+Master prints "WORKER ... DEAD (no heartbeat ...)" although nothing crashed
+   Nothing arrived from that worker for 10 seconds (weak Wi-Fi, or the
+   machine ran short of memory and froze). "warning: ... silent for" lines
+   show near-misses. Move closer to the router / hotspot, close other
+   programs, or use --timeout 20 on the master. (A real crash shows
+   "connection closed" instead and is detected at once.)
+
+Worker prints "WARNING: only X GB free"
+   Close other programs (browser, Zoom, MySQL, WSL) BEFORE starting the
+   worker: its memory limit is free RAM at start minus 2 GB.
 
 "checksum ... MISMATCH"
    Master and worker use different data versions. Rebuild and remake

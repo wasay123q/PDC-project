@@ -10,3 +10,4 @@ timestamp,tag,mode,flood,points,workers,total_threads,wall_s,setup_s,reassigned,
 2026-12-17_225639,replan-crash,route,2022-08-27,3000,wA+wB+wC,4,107.680,1.907,0,e776c61d1d31bdf8,e776c61d1d31bdf8,MATCH,wA:1:696:106.1 wB:1:704:106.8 wC:2:1357:105.5
 2026-12-18_103249,crash-detect,route,2022-08-27,1500,ok+crasher,4,75.582,1.462,1,f4a3a18b446f0c69,,,ok:2:1153:73.1 crasher:2:220:16.2
 2026-12-18_104126,full-serve,route,2022-08-27,60333,laptop+desktop,16,585.831,1.506,0,5d9a774b47770a6b,5d9a774b47770a6b,MATCH,laptop:4:15271:584.6 desktop:12:40263:246.9
+2026-12-18_105333,crash-serve,route,2022-08-27,20000,laptop+desktop,16,104.623,1.527,0,046442338910be8c,,,laptop:4:2826:104.2 desktop:12:15600:92.3
