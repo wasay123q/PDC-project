@@ -71,6 +71,8 @@ int main(int argc, char** argv) {
 
         std::atomic<bool> running{true};
         std::thread heartbeat([&] {
+            // Top priority: the OpenMP threads keep every core busy, the heartbeat must still go out on time.
+            SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL);
             while (running) {
                 if (!send_locked(MSG_HEARTBEAT, nullptr, 0)) break;
                 std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -83,6 +85,7 @@ int main(int argc, char** argv) {
         std::map<uint32_t, Kept> kept;                        // route mode: each kept region's points + depot row
         auto held_mb = [&] { size_t h = 0; for (auto& kv : rows) h += kv.second.size(); return h * 4 / 1e6; };
         int blocks_done = 0;
+        bool shutdown = false;
         Message m;
         while (recv_msg(s, m)) {
             if (m.type == MSG_CONFIG) {
@@ -219,9 +222,13 @@ int main(int argc, char** argv) {
                 std::fflush(stdout);
             } else if (m.type == MSG_SHUTDOWN) {
                 std::printf("[%s] shutdown received; held %zu tasks\n", name.c_str(), rows.size());
+                shutdown = true;
                 break;
             }
         }
+        if (!shutdown)
+            std::printf("[%s] connection to the master LOST (the master hung up or the network dropped); "
+                        "the rows of %zu tasks it held are recomputed elsewhere\n", name.c_str(), rows.size());
         running = false;
         closesocket(s);
         heartbeat.join();

@@ -20,7 +20,8 @@
 //               [--workers W] [--timeout S] [--expect HEX] [--capacity Q] [--iters N] [--tag TEXT]
 //               [--serve 1]
 //   --workers W   wait until W workers have joined before starting (default 2)
-//   --timeout S   seconds without any message before a worker is declared dead (default 3)
+//   --timeout S   seconds without any message before a worker is declared dead (default 10; a worker
+//                 that really crashes is detected at once, because its connection closes)
 //   --expect HEX  result of the sequential baseline; printed as MATCH / MISMATCH
 //   --tag TEXT    label stored with the run in results/timings/runs.csv (e.g. "home-2node")
 // Every run writes results/runs/<time>_<mode>.log and appends one line to results/timings/runs.csv.
@@ -103,6 +104,7 @@ struct Worker {
     // re-plan messages: one at a time per worker, so a large transfer never meets another one
     std::deque<std::pair<uint8_t, std::vector<uint8_t>>> outq;
     bool round_busy = false;
+    bool silence_warned = false;
 };
 
 // One re-plan: the scenario, the regions that must be solved again and the rows they still need.
@@ -130,7 +132,7 @@ int main(int argc, char** argv) {
     std::string mode = "table", flood = "2022-08-27", expect, tag, dir = "data_flood/prepared";
     uint16_t port = 5555;
     uint32_t K = 5000, B = 250, want_workers = 2;
-    double timeout = 3.0;
+    double timeout = 10.0;
     bool serve = false;
     RouteParams prm;
     for (int i = 1; i + 1 < argc; i += 2) {
@@ -176,6 +178,8 @@ int main(int argc, char** argv) {
 
     try {
         net_init();
+        // The master shares its laptop with a worker that keeps every core busy: never let it starve.
+        SetPriorityClass(GetCurrentProcess(), ABOVE_NORMAL_PRIORITY_CLASS);
         double t_setup0 = clock_s();
         Points P = load_points(dir + "/points_" + flood + ".bin", K);
         K = P.N;
@@ -609,6 +613,7 @@ int main(int argc, char** argv) {
                 if (!wk.alive || !FD_ISSET(wk.sock, &rd)) continue;
                 Message m;
                 if (!recv_msg(wk.sock, m)) { declare_dead(w, "connection closed"); continue; }
+                if (wk.silence_warned) { wk.silence_warned = false; logf("[master] %s is back after %.1f s\n", wk.name.c_str(), t - wk.last_seen); }
                 wk.last_seen = t;
                 if (m.type == MSG_HELLO) {
                     Hello h = m.as<Hello>();
@@ -689,8 +694,18 @@ int main(int argc, char** argv) {
                     assign_work(w);
                 }
             }
-            for (int w = 0; w < int(workers.size()); ++w)
-                if (workers[w].alive && t - workers[w].last_seen > timeout) declare_dead(w, "no heartbeat");
+            for (int w = 0; w < int(workers.size()); ++w) {
+                Worker& wk = workers[w];
+                if (!wk.alive) continue;
+                double silent = t - wk.last_seen;
+                if (silent > timeout) {
+                    char why[64]; std::snprintf(why, sizeof(why), "no heartbeat for %.1f s", silent);
+                    declare_dead(w, why);
+                } else if (silent > 3.0 && !wk.silence_warned) {
+                    wk.silence_warned = true;          // a near-miss: shows how close a slow network comes to the limit
+                    logf("[master] warning: %s silent for %.1f s (declared dead after %.0f s)\n", wk.name.c_str(), silent, timeout);
+                }
+            }
             if (started && !pending.empty() && !stall_warned) {   // idle workers but nothing fits anywhere
                 bool busy = false;
                 for (auto& wk : workers) busy |= wk.alive && !wk.in_flight.empty();
