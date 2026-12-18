@@ -2,7 +2,8 @@
 // and later re-plans regions from those kept rows when the master sends a new scenario.
 //
 // Usage: worker --master HOST[:PORT] [--name NAME] [--threads T] [--data DIR] [--die-after B] [--mem-gb G]
-//   --mem-gb G     memory this worker may fill with table rows (default 70% of RAM); the master respects it
+//   --mem-gb G     memory this worker may fill with table rows (default: free RAM at start - 2 GB, at most
+//                  70% of all RAM); the master only assigns work that fits
 //   --die-after B  crash on purpose after finishing B blocks (repeatable failure test)
 #include <omp.h>
 #include <algorithm>
@@ -53,14 +54,20 @@ int main(int argc, char** argv) {
             std::lock_guard<std::mutex> lk(send_mu);
             return send_msg(s, type, p, n);
         };
-        if (mem_gb <= 0) {                                    // default: 70% of this machine's RAM
-            MEMORYSTATUSEX ms{}; ms.dwLength = sizeof(ms); GlobalMemoryStatusEx(&ms);
-            mem_gb = 0.7 * double(ms.ullTotalPhys) / 1e9;
-        }
+        // Default limit: the RAM that is FREE now (other programs already take their share) minus 2 GB of
+        // headroom for Windows and this process, and never more than 70% of all RAM. A limit taken from the
+        // total RAM alone let a busy 16 GB desktop run out of memory and freeze.
+        MEMORYSTATUSEX ms{}; ms.dwLength = sizeof(ms); GlobalMemoryStatusEx(&ms);
+        double total_gb = double(ms.ullTotalPhys) / 1e9, free_gb = double(ms.ullAvailPhys) / 1e9;
+        if (mem_gb <= 0) mem_gb = std::max(0.5, std::min(0.7 * total_gb, free_gb - 2.0));
         Hello h{}; std::snprintf(h.name, sizeof(h.name), "%s", name.c_str()); h.threads = uint32_t(threads);
         h.mem_mb = uint32_t(mem_gb * 1000);
         send_locked(MSG_HELLO, &h, sizeof(h));
-        std::printf("[%s] connected to %s:%u with %d threads, memory limit %.1f GB\n", name.c_str(), master.c_str(), port, threads, mem_gb);
+        std::printf("[%s] connected to %s:%u with %d threads; RAM %.1f GB, free %.1f GB -> memory limit for rows %.1f GB\n",
+                    name.c_str(), master.c_str(), port, threads, total_gb, free_gb, mem_gb);
+        if (free_gb < 6.0)
+            std::printf("[%s] WARNING: only %.1f GB free - close other programs (browser, games) for full-size runs\n",
+                        name.c_str(), free_gb);
 
         std::atomic<bool> running{true};
         std::thread heartbeat([&] {
