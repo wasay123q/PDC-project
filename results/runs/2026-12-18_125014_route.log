@@ -1,0 +1,40 @@
+[master] --regions 16,14,10,13,1,3,4,5,0,17,18,7,12: computing 13 of 22 regions only (the plan fingerprint is partial)
+[master] mode route, flood 2022-08-27: 3000 points, 22 depots -> 22 regions (largest 266 points), 221 points reached by no depot; setup 1.48 s; waiting for 1 workers on port 5555
+[master] worker simB joined (4 threads, memory limit 4.8 GB)
+[master] 1 workers ready: starting
+[master] region 16 (  231 points) -> simB
+[master] region 16 done by simB       rows    9.4 s + routing   0.1 s:   231 served,   0 cut,   16 full trips +   46 routes   (10/22)
+[master] region 14 (  203 points) -> simB
+[master] region 14 done by simB       rows    8.1 s + routing   0.1 s:   203 served,   0 cut,    3 full trips +   27 routes   (11/22)
+[master] region 10 (  156 points) -> simB
+[master] region 10 done by simB       rows    6.0 s + routing   0.1 s:   156 served,   0 cut,    0 full trips +   16 routes   (12/22)
+[master] region 13 (  145 points) -> simB
+[master] region 13 done by simB       rows    5.6 s + routing   0.1 s:   145 served,   0 cut,    0 full trips +   23 routes   (13/22)
+[master] region  4 (  139 points) -> simB
+[master] region  4 done by simB       rows    4.9 s + routing   0.1 s:   139 served,   0 cut,    1 full trips +   18 routes   (14/22)
+[master] region  1 (  126 points) -> simB
+[master] region  1 done by simB       rows    4.3 s + routing   0.1 s:   126 served,   0 cut,  175 full trips +   43 routes   (15/22)
+[master] region  3 (  124 points) -> simB
+[master] region  3 done by simB       rows    5.6 s + routing   0.1 s:   124 served,   0 cut,    1 full trips +   14 routes   (16/22)
+[master] region  0 (   89 points) -> simB
+[master] region  0 done by simB       rows    4.0 s + routing   0.0 s:    89 served,   0 cut,    1 full trips +   14 routes   (17/22)
+[master] region  5 (   86 points) -> simB
+[master] region  5 done by simB       rows    2.5 s + routing   0.0 s:    86 served,   0 cut,    5 full trips +    9 routes   (18/22)
+[master] region 18 (   76 points) -> simB
+[master] region 18 done by simB       rows    3.2 s + routing   0.0 s:    76 served,   0 cut,    8 full trips +   16 routes   (19/22)
+[master] region 17 (   69 points) -> simB
+[master] region 17 done by simB       rows    1.9 s + routing   0.0 s:    69 served,   0 cut,    1 full trips +   10 routes   (20/22)
+[master] region  7 (   59 points) -> simB
+[master] region  7 done by simB       rows    1.4 s + routing   0.0 s:    59 served,   0 cut,    0 full trips +    8 routes   (21/22)
+[master] region 12 (   40 points) -> simB
+[master] region 12 done by simB       rows    1.3 s + routing   0.0 s:    40 served,   0 cut,    3 full trips +    6 routes   (22/22)
+
+[master] PLAN COMPLETE in 61.02 s (+ 1.48 s setup)
+[master] 1543 points served (1.55 M people), 221823 packs, 214 full trips + 250 routes, 900 truck-hours
+[master] cut off: 0 points, 0 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) c6a68b2f89bab5b8
+[master] tasks reassigned after failures: 0, late duplicates dropped: 0
+[master]   simB           alive  1543 rows (19 MB held), compute 58.8 s, idle/comm 2.2 s
+[master] plan fingerprint 9860e08f58cf525c
+[master] log saved to results/runs/2026-12-18_125014_route.log
+[master] stopped

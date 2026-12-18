@@ -1,0 +1,28 @@
+[master] --regions 16,10,1,4,0,18,12: computing 7 of 22 regions only (the plan fingerprint is partial)
+[master] mode route, flood 2022-08-27: 60333 points, 22 depots -> 22 regions (largest 5063 points), 4777 points reached by no depot; setup 1.46 s; waiting for 1 workers on port 5555
+[master] worker laptop2 joined (4 threads, memory limit 6.4 GB)
+[master] 1 workers ready: starting
+[master] region 16 ( 4313 points) -> laptop2
+[master] region 16 done by laptop2    rows  154.3 s + routing   2.1 s:  4313 served,   0 cut,  203 full trips +  848 routes   (16/22)
+[master] region 10 ( 3448 points) -> laptop2
+[master] region 10 done by laptop2    rows  122.4 s + routing   1.2 s:  3448 served,   0 cut,    9 full trips +  321 routes   (17/22)
+[master] region  1 ( 2553 points) -> laptop2
+[master] region  1 done by laptop2    rows   89.6 s + routing   1.8 s:  2553 served,   0 cut, 3648 full trips +  928 routes   (18/22)
+[master] region  4 ( 2479 points) -> laptop2
+[master] region  4 done by laptop2    rows   88.7 s + routing   1.0 s:  2479 served,   0 cut,   15 full trips +  305 routes   (19/22)
+[master] region  0 ( 1780 points) -> laptop2
+[master] region  0 done by laptop2    rows   65.5 s + routing   0.7 s:  1780 served,   0 cut,   19 full trips +  258 routes   (20/22)
+[master] region 18 ( 1440 points) -> laptop2
+[master] region 18 done by laptop2    rows   52.6 s + routing   0.6 s:  1440 served,   0 cut,   59 full trips +  271 routes   (21/22)
+[master] region 12 (  637 points) -> laptop2
+[master] region 12 done by laptop2    rows   25.9 s + routing   0.4 s:   637 served,   0 cut,   18 full trips +  111 routes   (22/22)
+
+[master] PLAN COMPLETE in 608.28 s (+ 1.46 s setup)
+[master] 16650 points served (23.96 M people), 3430455 packs, 3971 full trips + 3042 routes, 9244 truck-hours
+[master] cut off: 0 points, 0 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) 075d66d8eec92847
+[master] tasks reassigned after failures: 0, late duplicates dropped: 0
+[master]   laptop2        alive 16650 rows (4018 MB held), compute 606.9 s, idle/comm 1.3 s
+[master] plan fingerprint 050635d61d755aa4
+[master] log saved to results/runs/2026-12-18_130628_route.log
+[master] stopped

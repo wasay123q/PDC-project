@@ -69,3 +69,7 @@ results/live/
 # ---- Dashboard map layers (rebuild: python dashboard/build_layers.py) ----
 dashboard/data/
 scripts/node_check_*.txt
+
+# ---- Reference outputs that route_seq regenerates / outdated references ----
+results/reference/*.csv
+results/reference/route_seq_20000_2022-08-27.txt

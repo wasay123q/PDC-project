@@ -1,0 +1,26 @@
+[master] --regions 14,13,3,5,17,7: computing 6 of 22 regions only (the plan fingerprint is partial)
+[master] mode route, flood 2022-08-27: 60333 points, 22 depots -> 22 regions (largest 5063 points), 4777 points reached by no depot; setup 1.50 s; waiting for 1 workers on port 5555
+[master] worker laptop2 joined (4 threads, memory limit 6.3 GB)
+[master] 1 workers ready: starting
+[master] region 14 ( 3963 points) -> laptop2
+[master] region 14 done by laptop2    rows  152.6 s + routing   1.8 s:  3963 served,   0 cut,   29 full trips +  476 routes   (17/22)
+[master] region 13 ( 3324 points) -> laptop2
+[master] region 13 done by laptop2    rows  129.5 s + routing   1.6 s:  3324 served,   0 cut,   38 full trips +  480 routes   (18/22)
+[master] region  3 ( 2546 points) -> laptop2
+[master] region  3 done by laptop2    rows   90.1 s + routing   1.1 s:  2546 served,   0 cut,    9 full trips +  290 routes   (19/22)
+[master] region  5 ( 1868 points) -> laptop2
+[master] region  5 done by laptop2    rows   70.4 s + routing   0.9 s:  1868 served,   0 cut,  315 full trips +  303 routes   (20/22)
+[master] region 17 ( 1654 points) -> laptop2
+[master] region 17 done by laptop2    rows   59.9 s + routing   0.7 s:  1654 served,   0 cut,   16 full trips +  235 routes   (21/22)
+[master] region  7 ( 1230 points) -> laptop2
+[master] region  7 done by laptop2    rows   45.2 s + routing   0.5 s:  1230 served,   0 cut,    3 full trips +  125 routes   (22/22)
+
+[master] PLAN COMPLETE in 555.42 s (+ 1.50 s setup)
+[master] 14585 points served (7.80 M people), 1120675 packs, 410 full trips + 1909 routes, 3661 truck-hours
+[master] cut off: 0 points, 0 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) 36ca254857ef01f1
+[master] tasks reassigned after failures: 0, late duplicates dropped: 0
+[master]   laptop2        alive 14585 rows (3520 MB held), compute 554.2 s, idle/comm 1.2 s
+[master] plan fingerprint 3a1921683b0293e3
+[master] log saved to results/runs/2026-12-18_131645_route.log
+[master] stopped

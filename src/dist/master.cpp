@@ -24,6 +24,8 @@
 //                 that really crashes is detected at once, because its connection closes)
 //   --expect HEX  result of the sequential baseline; printed as MATCH / MISMATCH
 //   --tag TEXT    label stored with the run in results/timings/runs.csv (e.g. "home-2node")
+//   --regions L   route mode: compute only these regions (e.g. 9,2,11) - one machine's share, to
+//                 simulate a cluster on one PC; the fingerprints of the shares add up to the full one
 // Every run writes results/runs/<time>_<mode>.log and appends one line to results/timings/runs.csv.
 // Live state for the dashboard: results/live/status.json, plan.csv, cutoff.csv, assign.csv;
 // the dashboard sends commands by appending lines to results/live/commands.txt.
@@ -129,7 +131,7 @@ static bool same_prm(const RouteParams& a, const RouteParams& b) {
 }
 
 int main(int argc, char** argv) {
-    std::string mode = "table", flood = "2022-08-27", expect, tag, dir = "data_flood/prepared";
+    std::string mode = "table", flood = "2022-08-27", expect, tag, dir = "data_flood/prepared", regions_list;
     uint16_t port = 5555;
     uint32_t K = 5000, B = 250, want_workers = 2;
     double timeout = 10.0;
@@ -149,11 +151,13 @@ int main(int argc, char** argv) {
         else if (a == "--iters") prm.lns_iters = std::strtoul(v.c_str(), nullptr, 10);
         else if (a == "--tag") tag = v;
         else if (a == "--serve") serve = v != "0";
+        else if (a == "--regions") regions_list = v;
         else { std::fprintf(stderr, "unknown option %s\n", a.c_str()); return 1; }
     }
     if (mode != "table" && mode != "route") { std::fprintf(stderr, "--mode must be table or route\n"); return 1; }
     const bool route = mode == "route";
     if (!route) serve = false;
+    if (!regions_list.empty() && serve) { std::fprintf(stderr, "--regions cannot be combined with --serve\n"); return 1; }
     const uint32_t PREFETCH = route ? 1 : 2;   // regions are large: hand out one at a time to avoid stragglers
 
     char stamp[32]; std::time_t now = std::time(nullptr);
@@ -201,8 +205,18 @@ int main(int argc, char** argv) {
         for (uint32_t i = 0; i < tasks.size(); ++i) order[i] = i;
         if (route)                                   // largest region first (LPT), so no big region is left for the end
             std::stable_sort(order.begin(), order.end(), [&](uint32_t a, uint32_t b) { return tasks[a].size() > tasks[b].size(); });
-        for (uint32_t i : order) pending.push_back(i);
+        // --regions: compute only these regions (one machine's share, for simulating a cluster on one PC).
+        std::vector<uint8_t> only;
+        uint32_t skipped = 0;
+        if (route && !regions_list.empty()) {
+            only = parse_depots(regions_list, P.D);
+            for (uint32_t d = 0; d < P.D; ++d) if (!only[d]) { tasks[d].state = State::DONE; ++skipped; }
+        }
+        for (uint32_t i : order) if (only.empty() || only[i]) pending.push_back(i);
         double setup_s = clock_s() - t_setup0;
+        if (skipped)
+            logf("[master] --regions %s: computing %u of %u regions only (the plan fingerprint is partial)\n",
+                 regions_list.c_str(), P.D - skipped, P.D);
 
         if (route)
             logf("[master] mode route, flood %s: %u points, %u depots -> %zu regions (largest %u points), "
@@ -218,7 +232,7 @@ int main(int argc, char** argv) {
         std::vector<uint8_t> have_base(tasks.size(), 0);
         bool started = false, stall_warned = false, base_complete = false, quit = false;
         double t_start = 0, wall = 0;
-        uint32_t done_count = 0, reassigned = 0, duplicates = 0;
+        uint32_t done_count = skipped, reassigned = 0, duplicates = 0;
         std::string result_hex;
 
         // Current plan (after re-plans): per region its result and the scenario it was solved for.
@@ -462,8 +476,13 @@ int main(int argc, char** argv) {
             uint64_t checksum = 0, unreachable = 0;
             for (auto& tk : tasks) { checksum += tk.checksum; unreachable += tk.unreachable; }
             if (route) {
-                PlanTotals tot = write_plan("results/plan_" + flood + ".csv", "results/cutoff_" + flood + ".csv", P, results, no_depot);
-                base_tot = write_live(results, no_depot);
+                std::vector<RegionResult> part;              // --regions: only the regions computed here
+                std::vector<uint32_t> part_nod;
+                if (skipped) for (uint32_t d = 0; d < P.D; ++d) if (only[d]) part.push_back(results[d]);
+                const std::vector<RegionResult>& res_out = skipped ? part : results;
+                const std::vector<uint32_t>& nod_out = skipped ? part_nod : no_depot;
+                PlanTotals tot = write_plan("results/plan_" + flood + ".csv", "results/cutoff_" + flood + ".csv", P, res_out, nod_out);
+                base_tot = write_live(res_out, nod_out);
                 for (uint32_t d = 0; d < P.D; ++d) {
                     cur_res[d] = results[d]; cur_cand[d] = tasks[d].cand; cur_prm[d] = base_prm; cur_valid[d] = 1; cur_how[d] = "base";
                 }

@@ -1,0 +1,128 @@
+[master] mode route, flood 2022-08-27: 20000 points, 22 depots -> 22 regions (largest 1677 points), 1552 points reached by no depot; setup 1.53 s; waiting for 2 workers on port 5555
+[master] worker lapA joined (2 threads, memory limit 6.3 GB)
+[master] worker lapB joined (2 threads, memory limit 6.3 GB)
+[master] 2 workers ready: starting
+[master] region  9 ( 1677 points) -> lapA
+[master] region 16 ( 1450 points) -> lapB
+[master] region 16 done by lapB       rows  102.8 s + routing   0.7 s:  1450 served,   0 cut,   64 full trips +  296 routes   (1/22)
+[master] region 14 ( 1344 points) -> lapB
+[master] region  9 done by lapA       rows  120.9 s + routing   0.7 s:  1677 served,   0 cut,   16 full trips +  227 routes   (2/22)
+[master] region  2 ( 1189 points) -> lapA
+[master] region 14 done by lapB       rows  100.7 s + routing   0.5 s:  1344 served,   0 cut,   10 full trips +  168 routes   (3/22)
+[master] region 11 ( 1182 points) -> lapB
+[master] region  2 done by lapA       rows   82.8 s + routing   0.5 s:  1189 served,   0 cut,    5 full trips +  129 routes   (4/22)
+[master] region 19 ( 1158 points) -> lapA
+[master] region 19 done by lapA       rows   82.1 s + routing   0.4 s:  1158 served,   0 cut,   15 full trips +  173 routes   (5/22)
+[master] region 10 ( 1145 points) -> lapA
+[master] region 11 done by lapB       rows   83.2 s + routing   0.4 s:  1182 served,   0 cut,    4 full trips +  122 routes   (6/22)
+[master] region 13 ( 1112 points) -> lapB
+[master] region 10 done by lapA       rows   81.5 s + routing   0.4 s:  1145 served,   0 cut,    4 full trips +  108 routes   (7/22)
+[master] region 20 ( 1058 points) -> lapA
+[master] region 13 done by lapB       rows   84.9 s + routing   0.4 s:  1112 served,   0 cut,   11 full trips +  165 routes   (8/22)
+[master] region  1 (  882 points) -> lapB
+[master] region  1 done by lapB       rows   60.8 s + routing   0.5 s:   882 served,   0 cut, 1121 full trips +  311 routes   (9/22)
+[master] region  3 (  846 points) -> lapB
+[master] region 20 done by lapA       rows   75.5 s + routing   0.5 s:  1058 served,   0 cut,   45 full trips +  202 routes   (10/22)
+[master] region  4 (  825 points) -> lapA
+[master] region  3 done by lapB       rows   58.6 s + routing   0.3 s:   846 served,   0 cut,    2 full trips +  100 routes   (11/22)
+[master] region 15 (  817 points) -> lapB
+[master] region  4 done by lapA       rows   58.8 s + routing   0.2 s:   825 served,   0 cut,    5 full trips +  101 routes   (12/22)
+[master] region 21 (  682 points) -> lapA
+[master] region 21 done by lapA       rows   48.7 s + routing   0.2 s:   682 served,   0 cut,   10 full trips +   91 routes   (13/22)
+[master] region  5 (  627 points) -> lapA
+[master] region 15 done by lapB       rows   60.7 s + routing   0.3 s:   817 served,   0 cut,   12 full trips +  142 routes   (14/22)
+[master] region  0 (  544 points) -> lapB
+[master] region  0 done by lapB       rows   40.1 s + routing   0.2 s:   544 served,   0 cut,   10 full trips +   76 routes   (15/22)
+[master] region 17 (  514 points) -> lapB
+[master] region  5 done by lapA       rows   45.4 s + routing   0.4 s:   627 served,   0 cut,   91 full trips +  102 routes   (16/22)
+[master] region 18 (  468 points) -> lapA
+[master] region 17 done by lapB       rows   38.1 s + routing   0.2 s:   514 served,   0 cut,    5 full trips +   79 routes   (17/22)
+[master] region  7 (  387 points) -> lapB
+[master] region 18 done by lapA       rows   35.2 s + routing   0.2 s:   468 served,   0 cut,   22 full trips +   91 routes   (18/22)
+[master] region  8 (  303 points) -> lapA
+[master] region  8 done by lapA       rows   22.6 s + routing   0.1 s:   303 served,   0 cut,   61 full trips +   63 routes   (19/22)
+[master] region 12 (  211 points) -> lapA
+[master] region  7 done by lapB       rows   28.0 s + routing   0.1 s:   387 served,   0 cut,    0 full trips +   42 routes   (20/22)
+[master] region  6 (    5 points) -> lapB
+[master] region  6 done by lapB       rows    0.4 s + routing   0.0 s:     5 served,   0 cut,    4 full trips +    4 routes   (21/22)
+[master] region 12 done by lapA       rows   16.3 s + routing   0.1 s:   211 served,   0 cut,    5 full trips +   37 routes   (22/22)
+
+[master] PLAN COMPLETE in 675.01 s (+ 1.53 s setup)
+[master] 18426 points served (14.66 M people), 2102704 packs, 1522 full trips + 2829 routes, 6875 truck-hours
+[master] cut off: 1552 points, 729713 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) e6b9c70fc8daf2f0
+[master] tasks reassigned after failures: 0, late duplicates dropped: 0
+[master]   lapA           alive  9343 rows (747 MB held), compute 673.3 s, idle/comm 1.7 s
+[master]   lapB           alive  9083 rows (727 MB held), compute 661.6 s, idle/comm 13.4 s
+[master] plan fingerprint 046442338910be8c  MATCHES sequential baseline
+[master] log saved to results/runs/2026-12-18_132629_route.log
+
+[master] SERVING: the workers keep 1474 MB of travel-time rows in memory.
+[master] type a command (close D | open D | capacity Q | iters N | reset | quit) or use the dashboard
+[master] command: close 16
+
+[master] RE-PLAN 1: closed depots [16], capacity 500, 3000 iterations
+[master]   region 15 takes    16 points of closed region 16 (rows already on the same worker)
+[master]   region 17 takes    95 points of closed region 16 (rows already on the same worker)
+[master]   region 18 takes  1155 points of closed region 16 (rows relayed from lapB)
+[master]   region 20 takes   184 points of closed region 16 (rows relayed from lapB)
+[master]   rows of 1155 points (region 16 -> 18, 7.5 MB) received from lapB
+[master]   rows of 184 points (region 16 -> 20, 0.9 MB) received from lapB
+[master]   region 15 re-planned by lapB       in 0.55 s:   833 served,   13 full trips +  145 routes
+[master]   region 17 re-planned by lapB       in 0.23 s:   609 served,    5 full trips +   88 routes
+[master]   region 18 re-planned by lapA       in 0.98 s:  1623 served,   85 full trips +  347 routes
+[master]   region 20 re-planned by lapA       in 0.59 s:  1242 served,   45 full trips +  228 routes
+
+[master] RE-PLAN 1 COMPLETE in 1.71 s: 4 regions re-solved, 17 reused, 0 shortest-path searches
+[master]   rows moved between workers: 8.4 MB (2 relayed blocks); 2 blocks used in place on their owner
+[master]   18426 points served (14.66 M people), 1552 cut off (729713 people), 7529 truck-hours
+[master]   plan fingerprint 57ea845e9c248fc1; check with: route_seq --flood 2022-08-27 --points 20000 --capacity 500 --iters 3000 --close 16
+[master] command: reset
+
+[master] RE-PLAN 2: closed depots [], capacity 500, 3000 iterations
+
+[master] RE-PLAN 2 COMPLETE in 0.06 s: 0 regions re-solved, 22 reused, 0 shortest-path searches
+[master]   rows moved between workers: 0.0 MB (0 relayed blocks); 0 blocks used in place on their owner
+[master]   18426 points served (14.66 M people), 1552 cut off (729713 people), 6875 truck-hours
+[master]   plan fingerprint 046442338910be8c; check with: route_seq --flood 2022-08-27 --points 20000 --capacity 500 --iters 3000
+[master] WORKER lapB DEAD (connection closed): 11 tasks back to PENDING (0 in progress, 11 finished but rows lost)
+[master] region  0 (  544 points) -> lapA  (rebuild lost rows)
+[master] command: close 16
+[master] region  0 rows rebuilt by lapA       in 36.9 s (row checksum matches)   (12/22)
+[master] region  1 (  882 points) -> lapA  (rebuild lost rows)
+[master] region  1 rows rebuilt by lapA       in 58.9 s (row checksum matches)   (13/22)
+[master] region  3 (  846 points) -> lapA  (rebuild lost rows)
+[master] region  3 rows rebuilt by lapA       in 55.3 s (row checksum matches)   (14/22)
+[master] region  6 (    5 points) -> lapA  (rebuild lost rows)
+[master] region  6 rows rebuilt by lapA       in 0.3 s (row checksum matches)   (15/22)
+[master] region  7 (  387 points) -> lapA  (rebuild lost rows)
+[master] region  7 rows rebuilt by lapA       in 24.3 s (row checksum matches)   (16/22)
+[master] region 11 ( 1182 points) -> lapA  (rebuild lost rows)
+[master] region 11 rows rebuilt by lapA       in 66.3 s (row checksum matches)   (17/22)
+[master] region 13 ( 1112 points) -> lapA  (rebuild lost rows)
+[master] region 13 rows rebuilt by lapA       in 61.5 s (row checksum matches)   (18/22)
+[master] region 14 ( 1344 points) -> lapA  (rebuild lost rows)
+[master] region 14 rows rebuilt by lapA       in 77.9 s (row checksum matches)   (19/22)
+[master] region 15 (  817 points) -> lapA  (rebuild lost rows)
+[master] region 15 rows rebuilt by lapA       in 43.7 s (row checksum matches)   (20/22)
+[master] region 16 ( 1450 points) -> lapA  (rebuild lost rows)
+[master] region 16 rows rebuilt by lapA       in 73.6 s (row checksum matches)   (21/22)
+[master] region 17 (  514 points) -> lapA  (rebuild lost rows)
+[master] region 17 rows rebuilt by lapA       in 26.3 s (row checksum matches)   (22/22)
+
+[master] RE-PLAN 3: closed depots [16], capacity 500, 3000 iterations
+[master]   region 15 takes    16 points of closed region 16 (rows already on the same worker)
+[master]   region 17 takes    95 points of closed region 16 (rows already on the same worker)
+[master]   region 18 takes  1155 points of closed region 16 (rows already on the same worker)
+[master]   region 20 takes   184 points of closed region 16 (rows already on the same worker)
+[master]   region 15 re-planned by lapA       in 0.19 s:   833 served,   13 full trips +  145 routes
+[master]   region 17 re-planned by lapA       in 0.11 s:   609 served,    5 full trips +   88 routes
+[master]   region 18 re-planned by lapA       in 0.40 s:  1623 served,   85 full trips +  347 routes
+[master]   region 20 re-planned by lapA       in 0.28 s:  1242 served,   45 full trips +  228 routes
+
+[master] RE-PLAN 3 COMPLETE in 1.05 s: 4 regions re-solved, 17 reused, 0 shortest-path searches
+[master]   rows moved between workers: 0.0 MB (0 relayed blocks); 4 blocks used in place on their owner
+[master]   18426 points served (14.66 M people), 1552 cut off (729713 people), 7529 truck-hours
+[master]   plan fingerprint 57ea845e9c248fc1; check with: route_seq --flood 2022-08-27 --points 20000 --capacity 500 --iters 3000 --close 16
+[master] command: quit
+[master] stopped

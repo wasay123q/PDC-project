@@ -1,0 +1,53 @@
+ONE-LAPTOP SIMULATION OF THE TWO-LAPTOP DEMO  (Fri 18 Dec 2026, run on WASAYPC, i7-7600U 2C/4T, 16 GB)
+=====================================================================================================
+Question: the demo has no desktop, only two laptops with the same CPU (i7 7th gen, 2 cores / 4 threads).
+How long does the full first plan take, does the memory fit, and does everything still work?
+Method: each laptop's share of the regions was computed on this laptop, one after the other
+(same CPU as the teammate's laptop), with the new option  master --regions <list>.
+
+STEP 0 - PREDICTION (scripts/simulate_schedule.py, master's real rules: largest region first,
+         one region at a time, only regions that fit the memory limit)
+  2 laptops (limit 5.9 GB on laptop 1 with master + dashboard, 9.5 GB on laptop 2):
+      laptop 1 gets regions 9, 2, 11, 19, 20, 15, 21, 8, 6        -> 5.86 GB, ~15 min
+      laptop 2 gets regions 16, 14, 10, 13, 1, 3, 4, 5, 0, 17, 18, 7, 12 -> 7.54 GB, ~19.6 min
+  2 laptops + third small laptop (1.5 GB, 80% speed): ~15.3 min
+  (full table 13.40 GB; all the work on ONE laptop would take 33.7 min)
+
+STEP 1 - NEW OPTION master --regions (only these regions; partial fingerprint)
+  Checked on 3,000 villages: share A 4f15e58dc4626b9c + share B 9860e08f58cf525c
+                             = e776c61d1d31bdf8 = the full plan.  OK
+
+STEP 2 - THE TWO SHARES AT FULL SIZE (60,333 villages)
+  Run A = laptop 1 (master + worker 4 threads + dashboard server), regions 9,2,11,19,20,15,21,8,6
+      856.5 s = 14.3 min (predicted 15.3), 5,864 MB held, fingerprint 1e7b200ceeff1be4
+      free RAM: 7.49 GB at start, lowest 2.29 GB (memory_runA.csv) - no paging, no freeze
+      (VS Code + Claude were open and use ~3 GB; on demo day that RAM is free for the browser)
+  Run B = laptop 2 (worker 4 threads), regions 16,14,10,13,1,3,4,5,0,17,18,7,12
+      run in two halves here because this laptop also runs VS Code (times simply add up):
+        part 1: 16,10,1,4,0,18,12   608.3 s, 4,018 MB, fingerprint 050635d61d755aa4
+        part 2: 14,13,3,5,17,7      555.4 s, 3,520 MB, fingerprint 3a1921683b0293e3
+      total 1,163.7 s = 19.4 min (predicted 19.6), 7.54 GB held
+  Check: A + B1 + B2 = 5d9a774b47770a6b = the full plan (MATCH)
+
+  => ON DEMO DAY THE FIRST PLAN TAKES ABOUT 19.5 MINUTES ON TWO LAPTOPS (+ a few seconds of network).
+     Start it ~25 minutes before the professor arrives. Laptop 2 needs ~7.5 GB for rows, so it should
+     have ~9.5 GB free when its worker starts (close the browser, Zoom, WSL, etc. on it).
+     Laptop 1 finishes its share ~5 min earlier: its memory is full (5.9 GB) while laptop 2 still works.
+     A third laptop with ~1.5 GB takes 3 regions and brings it down to ~15 min (and gives 3 nodes).
+
+STEP 3 - FULL REHEARSAL ON THIS LAPTOP (20,000 villages, master --serve 1, 2 workers x 2 threads,
+         dashboard; every command sent through the dashboard's API like the buttons)
+  first plan 675 s, fingerprint 046442338910be8c MATCHES; workers balanced (9,343 / 9,083 rows)
+  close 16  -> 57ea845e9c248fc1 MATCH (= route_seq --points 20000 --close 16), 1.71 s, 8.4 MB relayed
+  reset     -> 046442338910be8c, 0.06 s
+  worker lapB killed -> "DEAD (connection closed)", lapA rebuilt all 11 lost regions, every row
+                        checksum matches; then close 16 -> 57ea845e9c248fc1 MATCH again (1.05 s)
+  screenshot: dashboard_rehearsal_close16.png
+
+NOT COVERED BY THIS SIMULATION (only the real rehearsal shows these):
+  - hotspot speed for relayed rows (close 16 at full size moved 69 MB; home Wi-Fi took ~10 s)
+  - heartbeat delays over the hotspot (limit is now 10 s)
+  - the teammates' real free RAM (node_check.py) and laptop heat during ~20 min of full load
+
+Logs: results/runs/2026-12-18_124924 .. 132629 ; this folder: memory_runA.csv, runB_part*_*.txt,
+schedule_prediction.txt. Nothing was committed or pushed.

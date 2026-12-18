@@ -1,0 +1,32 @@
+[master] --regions 9,2,11,19,20,15,21,8,6: computing 9 of 22 regions only (the plan fingerprint is partial)
+[master] mode route, flood 2022-08-27: 3000 points, 22 depots -> 22 regions (largest 266 points), 221 points reached by no depot; setup 1.49 s; waiting for 1 workers on port 5555
+[master] worker simA joined (4 threads, memory limit 4.8 GB)
+[master] 1 workers ready: starting
+[master] region  9 (  266 points) -> simA
+[master] region  9 done by simA       rows    9.3 s + routing   0.1 s:   266 served,   0 cut,    3 full trips +   38 routes   (14/22)
+[master] region 11 (  193 points) -> simA
+[master] region 11 done by simA       rows    7.0 s + routing   0.1 s:   193 served,   0 cut,    1 full trips +   20 routes   (15/22)
+[master] region  2 (  173 points) -> simA
+[master] region  2 done by simA       rows    6.3 s + routing   0.1 s:   173 served,   0 cut,    0 full trips +   19 routes   (16/22)
+[master] region 19 (  158 points) -> simA
+[master] region 19 done by simA       rows    5.6 s + routing   0.1 s:   158 served,   0 cut,    1 full trips +   25 routes   (17/22)
+[master] region 20 (  155 points) -> simA
+[master] region 20 done by simA       rows    6.0 s + routing   0.1 s:   155 served,   0 cut,    4 full trips +   27 routes   (18/22)
+[master] region 15 (  116 points) -> simA
+[master] region 15 done by simA       rows    4.1 s + routing   0.0 s:   116 served,   0 cut,    1 full trips +   19 routes   (19/22)
+[master] region 21 (  107 points) -> simA
+[master] region 21 done by simA       rows    4.2 s + routing   0.0 s:   107 served,   0 cut,    0 full trips +   16 routes   (20/22)
+[master] region  8 (   44 points) -> simA
+[master] region  8 done by simA       rows    1.5 s + routing   0.0 s:    44 served,   0 cut,    7 full trips +   12 routes   (21/22)
+[master] region  6 (    2 points) -> simA
+[master] region  6 done by simA       rows    0.1 s + routing   0.0 s:     2 served,   0 cut,    3 full trips +    2 routes   (22/22)
+
+[master] PLAN COMPLETE in 45.78 s (+ 1.49 s setup)
+[master] 1214 points served (0.64 M people), 92451 packs, 20 full trips + 178 routes, 454 truck-hours
+[master] cut off: 0 points, 0 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) 7598346250ae15f6
+[master] tasks reassigned after failures: 0, late duplicates dropped: 0
+[master]   simA           alive  1214 rows (15 MB held), compute 44.6 s, idle/comm 1.1 s
+[master] plan fingerprint 4f15e58dc4626b9c
+[master] log saved to results/runs/2026-12-18_124924_route.log
+[master] stopped

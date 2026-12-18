@@ -1,0 +1,32 @@
+[master] --regions 9,2,11,19,20,15,21,8,6: computing 9 of 22 regions only (the plan fingerprint is partial)
+[master] mode route, flood 2022-08-27: 60333 points, 22 depots -> 22 regions (largest 5063 points), 4777 points reached by no depot; setup 1.16 s; waiting for 1 workers on port 5555
+[master] worker laptop1 joined (4 threads, memory limit 6.2 GB)
+[master] 1 workers ready: starting
+[master] region  9 ( 5063 points) -> laptop1
+[master] region  9 done by laptop1    rows  164.1 s + routing   1.9 s:  5063 served,   0 cut,   47 full trips +  683 routes   (14/22)
+[master] region  2 ( 3620 points) -> laptop1
+[master] region  2 done by laptop1    rows  117.0 s + routing   1.4 s:  3620 served,   0 cut,   17 full trips +  383 routes   (15/22)
+[master] region 11 ( 3491 points) -> laptop1
+[master] region 11 done by laptop1    rows  117.9 s + routing   1.5 s:  3491 served,   0 cut,    8 full trips +  376 routes   (16/22)
+[master] region 19 ( 3352 points) -> laptop1
+[master] region 19 done by laptop1    rows  119.4 s + routing   1.4 s:  3352 served,   0 cut,   45 full trips +  491 routes   (17/22)
+[master] region 20 ( 3210 points) -> laptop1
+[master] region 20 done by laptop1    rows  116.8 s + routing   1.9 s:  3210 served,   0 cut,  135 full trips +  597 routes   (18/22)
+[master] region 15 ( 2496 points) -> laptop1
+[master] region 15 done by laptop1    rows   96.0 s + routing   1.3 s:  2496 served,   0 cut,   38 full trips +  434 routes   (19/22)
+[master] region 21 ( 2086 points) -> laptop1
+[master] region 21 done by laptop1    rows   75.7 s + routing   1.2 s:  2086 served,   0 cut,   33 full trips +  270 routes   (20/22)
+[master] region  8 (  971 points) -> laptop1
+[master] region  8 done by laptop1    rows   36.1 s + routing   0.5 s:   971 served,   0 cut,  175 full trips +  188 routes   (21/22)
+[master] region  6 (   10 points) -> laptop1
+[master] region  6 done by laptop1    rows    0.4 s + routing   0.0 s:    10 served,   0 cut,    6 full trips +    5 routes   (22/22)
+
+[master] PLAN COMPLETE in 856.50 s (+ 1.16 s setup)
+[master] 24299 points served (13.19 M people), 1894775 packs, 504 full trips + 3427 routes, 5871 truck-hours
+[master] cut off: 0 points, 0 people; plan written to results/plan_2022-08-27.csv
+[master] table checksum (region rows) 6da141db39cc3d09
+[master] tasks reassigned after failures: 0, late duplicates dropped: 0
+[master]   laptop1        alive 24299 rows (5864 MB held), compute 854.5 s, idle/comm 2.0 s
+[master] plan fingerprint 1e7b200ceeff1be4
+[master] log saved to results/runs/2026-12-18_125149_route.log
+[master] stopped
