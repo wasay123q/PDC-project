@@ -1,0 +1,11 @@
+[master] mode route, flood 2022-08-27: 60333 points, 22 depots -> 22 regions (largest 5063 points), 4777 points reached by no depot; setup 1.49 s; waiting for 2 workers on port 5555
+[master] worker laptop joined (4 threads, memory limit 11.9 GB)
+[master] worker desktop joined (12 threads, memory limit 12.0 GB)
+[master] 2 workers ready: starting
+[master] region  9 ( 5063 points) -> laptop
+[master] region 16 ( 4313 points) -> desktop
+[master] region 16 done by desktop    rows   25.4 s + routing   0.9 s:  4313 served,   0 cut,  203 full trips +  848 routes   (1/22)
+[master] region 14 ( 3963 points) -> desktop
+[master] region 14 done by desktop    rows   24.4 s + routing   0.8 s:  3963 served,   0 cut,   29 full trips +  476 routes   (2/22)
+[master] region  2 ( 3620 points) -> desktop
+[master] WORKER desktop DEAD (no heartbeat): 3 tasks back to PENDING (1 in progress, 2 finished but rows lost)

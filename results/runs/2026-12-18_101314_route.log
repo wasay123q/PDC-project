@@ -1,0 +1,6 @@
+[master] mode route, flood 2022-08-27: 300 points, 22 depots -> 22 regions (largest 28 points), 11 points reached by no depot; setup 1.97 s; waiting for 1 workers on port 5555
+[master] worker memcheck joined (2 threads, memory limit 3.5 GB)
+[master] 1 workers ready: starting
+[master] region 16 (   28 points) -> memcheck
+[master] WORKER memcheck DEAD (connection closed): 1 tasks back to PENDING (1 in progress, 0 finished but rows lost)
+[master] WARNING: 22 regions do not fit in any live worker's memory limit; add a worker or use fewer points
