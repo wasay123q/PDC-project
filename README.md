@@ -295,13 +295,16 @@ Part2/, Part3/ reports
 
 ## 11. Team roles
 
-| Member | Main responsibility | Shared work |
-|---|---|---|
-| **Abdul Wasay Sial (233511)** | OpenMP shortest-path engine for Stage 1; scheduling and false-sharing experiments | Part 2 timing and plots |
-| **Muhammad Ahsan Ali (233569)** | Stage 0 data pipeline (roads, flood map, population); sequential baseline; plan validator | Profiling; Stage 3 insights |
-| **Muhammad Faseeh Anjum (233583)** | Master and workers, row-block distribution, replication and recovery, Stage 2 border exchange | Part 3 scaling and failure demo |
+Final roles (Abdul Wasay and Muhammad Faseeh swapped relative to the Part 1 report; see `MAKE_REPORT.md`):
 
-All members write the reports and **must be able to explain the whole system** (the viva is individual).
+| Member | Owns (code) | Experiments | Demo |
+|---|---|---|---|
+| **Abdul Wasay Sial (233511)** | Distributed system (`net.hpp`, `master.cpp`, `worker.cpp`), fault tolerance, memory-aware scheduling, re-planning | Strong/weak scaling on 1-3 nodes, crash and recovery overhead, full-size runs | Master laptop, crash demo |
+| **Muhammad Ahsan Ali (233569)** | Data pipeline (`src/prep/*`), sequential baseline (`table_seq`, `route_seq`, `vrp.hpp`), validation | Correctness evidence, relief results, flood-date comparison | Problem, map and results |
+| **Muhammad Faseeh Anjum (233583)** | OpenMP engine (`dijkstra.hpp`, `table_omp.cpp`, OpenMP in `region.hpp`), dashboard | Threads, scheduling, false sharing, Karp-Flatt | Dashboard and OpenMP results |
+
+All members write the report and **must be able to explain the whole system** (the viva is individual).
+The final report is written from **`MAKE_REPORT.md`** (structure, formatting, data sources, remaining experiments).
 
 ---
 
